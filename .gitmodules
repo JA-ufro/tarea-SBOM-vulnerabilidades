@@ -1,0 +1,9 @@
+[submodule "data/repos/werkzeug"]
+	path = data/repos/werkzeug
+	url = https://github.com/pallets/werkzeug.git
+[submodule "data/repos/click"]
+	path = data/repos/click
+	url = https://github.com/pallets/click.git
+[submodule "data/repos/flask"]
+	path = data/repos/flask
+	url = https://github.com/pallets/flask.git
