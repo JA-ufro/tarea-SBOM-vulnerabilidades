@@ -1,0 +1,4040 @@
+{
+  "artifacts": [
+    {
+      "id": "4df011e63868f508",
+      "name": "actions/cache",
+      "version": "v5.0.5",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/update-plugin-list.yml",
+          "accessPath": "/.github/workflows/update-plugin-list.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/cache:actions\\/cache:v5.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/cache@v5.0.5",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+        "comment": "v5.0.5"
+      }
+    },
+    {
+      "id": "8fd49fbaf497ea80",
+      "name": "actions/checkout",
+      "version": "v6.0.2",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/deploy.yml",
+          "accessPath": "/.github/workflows/deploy.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v6.0.2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/checkout@v6.0.2",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "comment": "v6.0.2"
+      }
+    },
+    {
+      "id": "cf20017e715b8489",
+      "name": "actions/checkout",
+      "version": "v6.0.2",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/doc-check-links.yml",
+          "accessPath": "/.github/workflows/doc-check-links.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v6.0.2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/checkout@v6.0.2",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "comment": "v6.0.2"
+      }
+    },
+    {
+      "id": "cb6d04619b33b751",
+      "name": "actions/checkout",
+      "version": "v6.0.2",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/prepare-release-pr.yml",
+          "accessPath": "/.github/workflows/prepare-release-pr.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v6.0.2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/checkout@v6.0.2",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "comment": "v6.0.2"
+      }
+    },
+    {
+      "id": "1be5267e5a763450",
+      "name": "actions/checkout",
+      "version": "v6.0.2",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/test.yml",
+          "accessPath": "/.github/workflows/test.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v6.0.2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/checkout@v6.0.2",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "comment": "v6.0.2"
+      }
+    },
+    {
+      "id": "6e550a6b2e239e83",
+      "name": "actions/checkout",
+      "version": "v6.0.2",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/update-plugin-list.yml",
+          "accessPath": "/.github/workflows/update-plugin-list.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v6.0.2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/checkout@v6.0.2",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "comment": "v6.0.2"
+      }
+    },
+    {
+      "id": "92f3c808e3f4c3cb",
+      "name": "actions/download-artifact",
+      "version": "v8.0.1",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/deploy.yml",
+          "accessPath": "/.github/workflows/deploy.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/download-artifact:actions\\/download-artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download-artifact:actions\\/download_artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download_artifact:actions\\/download-artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download_artifact:actions\\/download_artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download:actions\\/download-artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download:actions\\/download_artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/download-artifact@v8.0.1",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+        "comment": "v8.0.1"
+      }
+    },
+    {
+      "id": "73a34f2083c37bce",
+      "name": "actions/download-artifact",
+      "version": "v8.0.1",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/test.yml",
+          "accessPath": "/.github/workflows/test.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/download-artifact:actions\\/download-artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download-artifact:actions\\/download_artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download_artifact:actions\\/download-artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download_artifact:actions\\/download_artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download:actions\\/download-artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/download:actions\\/download_artifact:v8.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/download-artifact@v8.0.1",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+        "comment": "v8.0.1"
+      }
+    },
+    {
+      "id": "1394543a28e8df21",
+      "name": "actions/setup-python",
+      "version": "v6.2.0",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/deploy.yml",
+          "accessPath": "/.github/workflows/deploy.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/setup-python@v6.2.0",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+        "comment": "v6.2.0"
+      }
+    },
+    {
+      "id": "c22b631e95c75452",
+      "name": "actions/setup-python",
+      "version": "v6.2.0",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/doc-check-links.yml",
+          "accessPath": "/.github/workflows/doc-check-links.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/setup-python@v6.2.0",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+        "comment": "v6.2.0"
+      }
+    },
+    {
+      "id": "1e856a1faf4cb84a",
+      "name": "actions/setup-python",
+      "version": "v6.2.0",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/prepare-release-pr.yml",
+          "accessPath": "/.github/workflows/prepare-release-pr.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/setup-python@v6.2.0",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+        "comment": "v6.2.0"
+      }
+    },
+    {
+      "id": "4f5d860088195b62",
+      "name": "actions/setup-python",
+      "version": "v6.2.0",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/test.yml",
+          "accessPath": "/.github/workflows/test.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/setup-python@v6.2.0",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+        "comment": "v6.2.0"
+      }
+    },
+    {
+      "id": "47ecccfe0e3c19d6",
+      "name": "actions/setup-python",
+      "version": "v6.2.0",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/update-plugin-list.yml",
+          "accessPath": "/.github/workflows/update-plugin-list.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup_python:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup-python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/setup:actions\\/setup_python:v6.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/setup-python@v6.2.0",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+        "comment": "v6.2.0"
+      }
+    },
+    {
+      "id": "58e744ece1f63aac",
+      "name": "actions/stale",
+      "version": "v10.1.0",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/stale.yml",
+          "accessPath": "/.github/workflows/stale.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/stale:actions\\/stale:v10.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/stale@v10.1.0",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/stale@b5d41d4e1d5dceea10e7104786b73624c18a190f",
+        "comment": "v10.1.0"
+      }
+    },
+    {
+      "id": "20bb7205d98829c0",
+      "name": "actions/upload-artifact",
+      "version": "v7.0.1",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/deploy.yml",
+          "accessPath": "/.github/workflows/deploy.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:actions\\/upload-artifact:actions\\/upload-artifact:v7.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/upload-artifact:actions\\/upload_artifact:v7.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/upload_artifact:actions\\/upload-artifact:v7.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/upload_artifact:actions\\/upload_artifact:v7.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/upload:actions\\/upload-artifact:v7.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:actions\\/upload:actions\\/upload_artifact:v7.0.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/actions/upload-artifact@v7.0.1",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+        "comment": "v7.0.1"
+      }
+    },
+    {
+      "id": "69f05b60cdf646c4",
+      "name": "anyio",
+      "version": "4.13.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-anyio:python-anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-anyio:python_anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_anyio:python-anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_anyio:python_anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:anyio:python-anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:anyio:python_anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-anyio:anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_anyio:anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:anyio:anyio:4.13.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.13.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "anyio",
+        "extras": [
+          "trio"
+        ],
+        "versionConstraint": "==4.13.0"
+      }
+    },
+    {
+      "id": "6f74af49df67c969",
+      "name": "codecov/codecov-action",
+      "version": "57e3a136b779b570ffcdbf80b3bdc90e7fab3de2",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/test.yml",
+          "accessPath": "/.github/workflows/test.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:codecov\\/codecov-action:codecov\\/codecov-action:57e3a136b779b570ffcdbf80b3bdc90e7fab3de2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:codecov\\/codecov-action:codecov\\/codecov_action:57e3a136b779b570ffcdbf80b3bdc90e7fab3de2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:codecov\\/codecov_action:codecov\\/codecov-action:57e3a136b779b570ffcdbf80b3bdc90e7fab3de2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:codecov\\/codecov_action:codecov\\/codecov_action:57e3a136b779b570ffcdbf80b3bdc90e7fab3de2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:codecov\\/codecov:codecov\\/codecov-action:57e3a136b779b570ffcdbf80b3bdc90e7fab3de2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:codecov\\/codecov:codecov\\/codecov_action:57e3a136b779b570ffcdbf80b3bdc90e7fab3de2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/codecov/codecov-action@57e3a136b779b570ffcdbf80b3bdc90e7fab3de2",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "codecov/codecov-action@57e3a136b779b570ffcdbf80b3bdc90e7fab3de2"
+      }
+    },
+    {
+      "id": "f06667545d3d775c",
+      "name": "django",
+      "version": "6.0.4",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-django:python-django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-django:python_django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_django:python-django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_django:python_django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:django:python-django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:django:python_django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-django:django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_django:django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:django:django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:django:6.0.4:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/django@6.0.4",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "django",
+        "versionConstraint": "==6.0.4"
+      }
+    },
+    {
+      "id": "c3e2223d187f05d9",
+      "name": "hynek/build-and-inspect-python-package",
+      "version": "fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/deploy.yml",
+          "accessPath": "/.github/workflows/deploy.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python-package:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python-package:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python_package:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python_package:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/hynek/build-and-inspect-python-package@fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "hynek/build-and-inspect-python-package@fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e"
+      }
+    },
+    {
+      "id": "8410eae007320b21",
+      "name": "hynek/build-and-inspect-python-package",
+      "version": "fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/test.yml",
+          "accessPath": "/.github/workflows/test.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python-package:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python-package:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python_package:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python_package:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect-python:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect_python:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and-inspect:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and_inspect:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build-and:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build_and:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build:hynek\\/build-and-inspect-python-package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:hynek\\/build:hynek\\/build_and_inspect_python_package:fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/hynek/build-and-inspect-python-package@fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "hynek/build-and-inspect-python-package@fe0a0fb1925ca263d076ca4f2c13e93a6e92a33e"
+      }
+    },
+    {
+      "id": "863be97910e66c33",
+      "name": "peter-evans/create-pull-request",
+      "version": "5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/update-plugin-list.yml",
+          "accessPath": "/.github/workflows/update-plugin-list.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:peter-evans\\/create-pull-request:peter-evans\\/create-pull-request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter-evans\\/create-pull-request:peter_evans\\/create_pull_request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter_evans\\/create_pull_request:peter-evans\\/create-pull-request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter_evans\\/create_pull_request:peter_evans\\/create_pull_request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter-evans\\/create-pull:peter-evans\\/create-pull-request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter-evans\\/create-pull:peter_evans\\/create_pull_request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter_evans\\/create_pull:peter-evans\\/create-pull-request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter_evans\\/create_pull:peter_evans\\/create_pull_request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter-evans\\/create:peter-evans\\/create-pull-request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter-evans\\/create:peter_evans\\/create_pull_request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter_evans\\/create:peter-evans\\/create-pull-request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter_evans\\/create:peter_evans\\/create_pull_request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter:peter-evans\\/create-pull-request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:peter:peter_evans\\/create_pull_request:5f6978faf089d4d20b00c7766989d076bb2fc7f1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1"
+      }
+    },
+    {
+      "id": "dca85bec772570a0",
+      "name": "pypa/gh-action-pypi-publish",
+      "version": "cef221092ed1bacb1cc03d23a2d87d1d172e277b",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/deploy.yml",
+          "accessPath": "/.github/workflows/deploy.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh-action-pypi-publish:pypa\\/gh-action-pypi-publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh-action-pypi-publish:pypa\\/gh_action_pypi_publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh_action_pypi_publish:pypa\\/gh-action-pypi-publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh_action_pypi_publish:pypa\\/gh_action_pypi_publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh-action-pypi:pypa\\/gh-action-pypi-publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh-action-pypi:pypa\\/gh_action_pypi_publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh_action_pypi:pypa\\/gh-action-pypi-publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh_action_pypi:pypa\\/gh_action_pypi_publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh-action:pypa\\/gh-action-pypi-publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh-action:pypa\\/gh_action_pypi_publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh_action:pypa\\/gh-action-pypi-publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh_action:pypa\\/gh_action_pypi_publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh:pypa\\/gh-action-pypi-publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pypa\\/gh:pypa\\/gh_action_pypi_publish:cef221092ed1bacb1cc03d23a2d87d1d172e277b:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b"
+      }
+    },
+    {
+      "id": "25165ba1e708297a",
+      "name": "pytest-asyncio",
+      "version": "1.3.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-asyncio:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-asyncio:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_asyncio:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_asyncio:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-asyncio:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-asyncio:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_asyncio:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_asyncio:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-asyncio:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-asyncio:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_asyncio:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_asyncio:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-asyncio:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-asyncio:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_asyncio:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_asyncio:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_asyncio:1.3.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-asyncio@1.3.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-asyncio",
+        "versionConstraint": "==1.3.0"
+      }
+    },
+    {
+      "id": "c704995d3a121e96",
+      "name": "pytest-bdd",
+      "version": "8.1.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-bdd:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-bdd:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_bdd:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_bdd:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-bdd:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-bdd:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_bdd:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_bdd:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-bdd:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-bdd:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_bdd:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_bdd:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-bdd:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-bdd:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_bdd:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_bdd:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_bdd:8.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-bdd@8.1.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-bdd",
+        "versionConstraint": "==8.1.0"
+      }
+    },
+    {
+      "id": "f7535e412ec00598",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-cov:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-cov:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_cov:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_cov:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-cov:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-cov:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_cov:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_cov:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-cov:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-cov:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_cov:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_cov:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-cov:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-cov:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_cov:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_cov:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_cov:7.1.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-cov",
+        "versionConstraint": "==7.1.0"
+      }
+    },
+    {
+      "id": "f5ba814fd2fc3ef8",
+      "name": "pytest-django",
+      "version": "4.12.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-django:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-django:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_django:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_django:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-django:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-django:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_django:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_django:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-django:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-django:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_django:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_django:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-django:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-django:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_django:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_django:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_django:4.12.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-django@4.12.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-django",
+        "versionConstraint": "==4.12.0"
+      }
+    },
+    {
+      "id": "b0018eb625e1fc4a",
+      "name": "pytest-flakes",
+      "version": "4.0.5",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-flakes:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-flakes:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_flakes:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_flakes:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-flakes:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-flakes:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_flakes:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_flakes:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-flakes:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-flakes:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_flakes:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_flakes:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-flakes:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-flakes:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_flakes:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_flakes:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_flakes:4.0.5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-flakes@4.0.5",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-flakes",
+        "versionConstraint": "==4.0.5"
+      }
+    },
+    {
+      "id": "1fa8f5a815f7cf39",
+      "name": "pytest-html",
+      "version": "4.2.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-html:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-html:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_html:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_html:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-html:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-html:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_html:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_html:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-html:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-html:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_html:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_html:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-html:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-html:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_html:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_html:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_html:4.2.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-html@4.2.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-html",
+        "versionConstraint": "==4.2.0"
+      }
+    },
+    {
+      "id": "03b8cf784654fd34",
+      "name": "pytest-mock",
+      "version": "3.15.1",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-mock:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-mock:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_mock:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_mock:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-mock:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-mock:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_mock:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_mock:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-mock:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-mock:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_mock:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_mock:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-mock:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-mock:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_mock:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_mock:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_mock:3.15.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-mock@3.15.1",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-mock",
+        "versionConstraint": "==3.15.1"
+      }
+    },
+    {
+      "id": "16ba1e4697d2d562",
+      "name": "pytest-rerunfailures",
+      "version": "16.1",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-rerunfailures:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-rerunfailures:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_rerunfailures:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_rerunfailures:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-rerunfailures:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-rerunfailures:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_rerunfailures:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_rerunfailures:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-rerunfailures:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-rerunfailures:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_rerunfailures:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_rerunfailures:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-rerunfailures:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-rerunfailures:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_rerunfailures:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_rerunfailures:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_rerunfailures:16.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-rerunfailures@16.1",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-rerunfailures",
+        "versionConstraint": "==16.1"
+      }
+    },
+    {
+      "id": "9865ba7f87664e9f",
+      "name": "pytest-sugar",
+      "version": "1.1.1",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-sugar:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-sugar:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_sugar:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_sugar:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-sugar:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-sugar:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_sugar:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_sugar:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-sugar:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-sugar:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_sugar:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_sugar:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-sugar:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-sugar:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_sugar:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_sugar:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_sugar:1.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-sugar@1.1.1",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-sugar",
+        "versionConstraint": "==1.1.1"
+      }
+    },
+    {
+      "id": "e71d8820b6859c3d",
+      "name": "pytest-trio",
+      "version": "0.8.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-trio:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-trio:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_trio:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_trio:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-trio:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-trio:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_trio:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_trio:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-trio:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-trio:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_trio:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_trio:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-trio:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-trio:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_trio:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_trio:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_trio:0.8.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-trio@0.8.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-trio",
+        "versionConstraint": "==0.8.0"
+      }
+    },
+    {
+      "id": "74d8a00a612c0ff7",
+      "name": "pytest-twisted",
+      "version": "1.14.3",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-twisted:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-twisted:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_twisted:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_twisted:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-twisted:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-twisted:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_twisted:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_twisted:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-twisted:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-twisted:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_twisted:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_twisted:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-twisted:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-twisted:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_twisted:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_twisted:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_twisted:1.14.3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-twisted@1.14.3",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-twisted",
+        "versionConstraint": "==1.14.3"
+      }
+    },
+    {
+      "id": "fcefe56b47a28ddf",
+      "name": "pytest-xvfb",
+      "version": "3.1.1",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-pytest-xvfb:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-xvfb:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_xvfb:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_xvfb:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-xvfb:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-xvfb:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_xvfb:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_xvfb:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-xvfb:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest-xvfb:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_xvfb:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest_xvfb:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-pytest:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_pytest:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-xvfb:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest-xvfb:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_xvfb:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest_xvfb:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:pytest:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest-xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:pytest_xvfb:3.1.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-xvfb@3.1.1",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "pytest-xvfb",
+        "versionConstraint": "==3.1.1"
+      }
+    },
+    {
+      "id": "c5c241198b6f8eb3",
+      "name": "re-actors/alls-green",
+      "version": "a638d6464689bbb24c325bb3fe9404d63a913030",
+      "type": "github-action",
+      "foundBy": "github-actions-usage-cataloger",
+      "locations": [
+        {
+          "path": "/.github/workflows/test.yml",
+          "accessPath": "/.github/workflows/test.yml",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:re-actors\\/alls-green:re-actors\\/alls-green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re-actors\\/alls-green:re_actors\\/alls_green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re_actors\\/alls_green:re-actors\\/alls-green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re_actors\\/alls_green:re_actors\\/alls_green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re-actors\\/alls:re-actors\\/alls-green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re-actors\\/alls:re_actors\\/alls_green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re_actors\\/alls:re-actors\\/alls-green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re_actors\\/alls:re_actors\\/alls_green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re:re-actors\\/alls-green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:re:re_actors\\/alls_green:a638d6464689bbb24c325bb3fe9404d63a913030:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:github/re-actors/alls-green@a638d6464689bbb24c325bb3fe9404d63a913030",
+      "metadataType": "github-actions-use-statement",
+      "metadata": {
+        "value": "re-actors/alls-green@a638d6464689bbb24c325bb3fe9404d63a913030"
+      }
+    },
+    {
+      "id": "984f23b3d42a525d",
+      "name": "twisted",
+      "version": "25.5.0",
+      "type": "python",
+      "foundBy": "python-package-cataloger",
+      "locations": [
+        {
+          "path": "/testing/plugins_integration/requirements.txt",
+          "accessPath": "/testing/plugins_integration/requirements.txt",
+          "annotations": {
+            "evidence": "primary"
+          }
+        }
+      ],
+      "licenses": [],
+      "language": "python",
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:python-twisted:python-twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-twisted:python_twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_twisted:python-twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_twisted:python_twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python-twisted:twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python_twisted:twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:twisted:python-twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:twisted:python_twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python-twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:python_twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:twisted:twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:python:twisted:25.5.0:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "purl": "pkg:pypi/twisted@25.5.0",
+      "metadataType": "python-pip-requirements-entry",
+      "metadata": {
+        "name": "twisted",
+        "versionConstraint": "==25.5.0"
+      }
+    }
+  ],
+  "artifactRelationships": [
+    {
+      "parent": "03b8cf784654fd34",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "1394543a28e8df21",
+      "child": "a8993ed4bc0a831b",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "16ba1e4697d2d562",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "1be5267e5a763450",
+      "child": "cab532682e2c03a4",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "1e856a1faf4cb84a",
+      "child": "faf1df9e46be092a",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "1fa8f5a815f7cf39",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "20bb7205d98829c0",
+      "child": "a8993ed4bc0a831b",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "25165ba1e708297a",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "47ecccfe0e3c19d6",
+      "child": "be46c49180ca5f4a",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "4df011e63868f508",
+      "child": "be46c49180ca5f4a",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "4f5d860088195b62",
+      "child": "cab532682e2c03a4",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "58e744ece1f63aac",
+      "child": "ffd6ebf112245b93",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "69f05b60cdf646c4",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "6e550a6b2e239e83",
+      "child": "be46c49180ca5f4a",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "6f74af49df67c969",
+      "child": "cab532682e2c03a4",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "73a34f2083c37bce",
+      "child": "cab532682e2c03a4",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "74d8a00a612c0ff7",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "8410eae007320b21",
+      "child": "cab532682e2c03a4",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "863be97910e66c33",
+      "child": "be46c49180ca5f4a",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "8fd49fbaf497ea80",
+      "child": "a8993ed4bc0a831b",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "92f3c808e3f4c3cb",
+      "child": "a8993ed4bc0a831b",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "984f23b3d42a525d",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "9865ba7f87664e9f",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "b0018eb625e1fc4a",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "c22b631e95c75452",
+      "child": "383a207258953bfc",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "c3e2223d187f05d9",
+      "child": "a8993ed4bc0a831b",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "c5c241198b6f8eb3",
+      "child": "cab532682e2c03a4",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "c704995d3a121e96",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "cb6d04619b33b751",
+      "child": "faf1df9e46be092a",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "cf20017e715b8489",
+      "child": "383a207258953bfc",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "dca85bec772570a0",
+      "child": "a8993ed4bc0a831b",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "03b8cf784654fd34",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "1394543a28e8df21",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "16ba1e4697d2d562",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "1be5267e5a763450",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "1e856a1faf4cb84a",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "1fa8f5a815f7cf39",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "20bb7205d98829c0",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "25165ba1e708297a",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "47ecccfe0e3c19d6",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "4df011e63868f508",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "4f5d860088195b62",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "58e744ece1f63aac",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "69f05b60cdf646c4",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "6e550a6b2e239e83",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "6f74af49df67c969",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "73a34f2083c37bce",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "74d8a00a612c0ff7",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "8410eae007320b21",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "863be97910e66c33",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "8fd49fbaf497ea80",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "92f3c808e3f4c3cb",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "984f23b3d42a525d",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "9865ba7f87664e9f",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "b0018eb625e1fc4a",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "c22b631e95c75452",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "c3e2223d187f05d9",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "c5c241198b6f8eb3",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "c704995d3a121e96",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "cb6d04619b33b751",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "cf20017e715b8489",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "dca85bec772570a0",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "e71d8820b6859c3d",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "f06667545d3d775c",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "f5ba814fd2fc3ef8",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "f7535e412ec00598",
+      "type": "contains"
+    },
+    {
+      "parent": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+      "child": "fcefe56b47a28ddf",
+      "type": "contains"
+    },
+    {
+      "parent": "e71d8820b6859c3d",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "f06667545d3d775c",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "f5ba814fd2fc3ef8",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "f7535e412ec00598",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "fcefe56b47a28ddf",
+      "child": "76f7a6d5c4a3bf28",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    }
+  ],
+  "files": [
+    {
+      "id": "a8993ed4bc0a831b",
+      "location": {
+        "path": "/.github/workflows/deploy.yml"
+      },
+      "metadata": {
+        "mode": 777,
+        "type": "RegularFile",
+        "userID": 0,
+        "groupID": 0,
+        "mimeType": "text/plain",
+        "size": 4060
+      },
+      "digests": [
+        {
+          "algorithm": "sha1",
+          "value": "00f0e8d63a0bbb3e7a86f3d6c4b100a79545fd0d"
+        },
+        {
+          "algorithm": "sha256",
+          "value": "3c19d2ed1ef16cb09af35732c6bf3df03a75671ffabc3f3855c18c2a14abada5"
+        }
+      ]
+    },
+    {
+      "id": "383a207258953bfc",
+      "location": {
+        "path": "/.github/workflows/doc-check-links.yml"
+      },
+      "metadata": {
+        "mode": 777,
+        "type": "RegularFile",
+        "userID": 0,
+        "groupID": 0,
+        "mimeType": "text/plain",
+        "size": 895
+      },
+      "digests": [
+        {
+          "algorithm": "sha1",
+          "value": "efae7f693281c87a14814dacc04e883308718c0a"
+        },
+        {
+          "algorithm": "sha256",
+          "value": "116f4ab72382e7ca07fd0586ca713bd6dc3544c36eab4a33c253128d139c5a19"
+        }
+      ]
+    },
+    {
+      "id": "faf1df9e46be092a",
+      "location": {
+        "path": "/.github/workflows/prepare-release-pr.yml"
+      },
+      "metadata": {
+        "mode": 777,
+        "type": "RegularFile",
+        "userID": 0,
+        "groupID": 0,
+        "mimeType": "text/plain",
+        "size": 1835
+      },
+      "digests": [
+        {
+          "algorithm": "sha1",
+          "value": "c515b6e7daf62c351740ddc6386c9450ecafba58"
+        },
+        {
+          "algorithm": "sha256",
+          "value": "566d3fdae4be94298b7cf6fbf872c4599a1bf7d0bc0df2a44220448300bbe552"
+        }
+      ]
+    },
+    {
+      "id": "ffd6ebf112245b93",
+      "location": {
+        "path": "/.github/workflows/stale.yml"
+      },
+      "metadata": {
+        "mode": 777,
+        "type": "RegularFile",
+        "userID": 0,
+        "groupID": 0,
+        "mimeType": "text/plain",
+        "size": 942
+      },
+      "digests": [
+        {
+          "algorithm": "sha1",
+          "value": "ff21d4804c8a527838f7b5fb2605c143357a7176"
+        },
+        {
+          "algorithm": "sha256",
+          "value": "9f83cfa5862cc992b2cfc200e46a0099ebdc0177b9ca953172ccfd57ada4d42c"
+        }
+      ]
+    },
+    {
+      "id": "cab532682e2c03a4",
+      "location": {
+        "path": "/.github/workflows/test.yml"
+      },
+      "metadata": {
+        "mode": 777,
+        "type": "RegularFile",
+        "userID": 0,
+        "groupID": 0,
+        "mimeType": "text/plain",
+        "size": 8922
+      },
+      "digests": [
+        {
+          "algorithm": "sha1",
+          "value": "2ba59c369a60f10411f78e54867e6bc9746dadd9"
+        },
+        {
+          "algorithm": "sha256",
+          "value": "5854024b5c5640b14c5a1e74904c8d9661ab9e275e21f64b7355a1fc820df4fd"
+        }
+      ]
+    },
+    {
+      "id": "be46c49180ca5f4a",
+      "location": {
+        "path": "/.github/workflows/update-plugin-list.yml"
+      },
+      "metadata": {
+        "mode": 777,
+        "type": "RegularFile",
+        "userID": 0,
+        "groupID": 0,
+        "mimeType": "text/plain",
+        "size": 2189
+      },
+      "digests": [
+        {
+          "algorithm": "sha1",
+          "value": "fd1e17744a135c858bab9d67d67048a90cd1eaf8"
+        },
+        {
+          "algorithm": "sha256",
+          "value": "0a29e7134cc67c6c43d50da48dc5e4e71b24ff48aa616c682227e53aa9d91210"
+        }
+      ]
+    },
+    {
+      "id": "37c01ba3e08b2dd9",
+      "location": {
+        "path": "/doc/en/requirements.txt"
+      },
+      "unknowns": [
+        "python-package-cataloger: unable to parse requirements.txt line: \"-c broken-dep-constraints.txt\""
+      ]
+    },
+    {
+      "id": "76f7a6d5c4a3bf28",
+      "location": {
+        "path": "/testing/plugins_integration/requirements.txt"
+      },
+      "metadata": {
+        "mode": 777,
+        "type": "RegularFile",
+        "userID": 0,
+        "groupID": 0,
+        "mimeType": "text/plain",
+        "size": 313
+      },
+      "digests": [
+        {
+          "algorithm": "sha1",
+          "value": "7cb2e004ec776a31d8c5eef28dc3c8cbf4455d06"
+        },
+        {
+          "algorithm": "sha256",
+          "value": "664a08a59eff252ac2812116758c10aab1b880bd74dd870775bc2365322a4e03"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "id": "df8e4022b99e9dc6c161d177deacdb6a25f4a8e4cec3d0db79383ca88b2681e8",
+    "name": "/app/data/repos/pytest",
+    "version": "",
+    "type": "directory",
+    "metadata": {
+      "path": "/app/data/repos/pytest"
+    }
+  },
+  "distro": {},
+  "descriptor": {
+    "name": "syft",
+    "version": "1.43.0",
+    "configuration": {
+      "catalogers": {
+        "requested": {
+          "default": [
+            "directory",
+            "file"
+          ]
+        },
+        "used": [
+          "alpm-db-cataloger",
+          "apk-db-cataloger",
+          "binary-classifier-cataloger",
+          "cargo-auditable-binary-cataloger",
+          "cocoapods-cataloger",
+          "conan-cataloger",
+          "conda-meta-cataloger",
+          "dart-pubspec-cataloger",
+          "dart-pubspec-lock-cataloger",
+          "deb-archive-cataloger",
+          "dotnet-deps-binary-cataloger",
+          "dotnet-packages-lock-cataloger",
+          "dpkg-db-cataloger",
+          "elf-binary-package-cataloger",
+          "elixir-mix-lock-cataloger",
+          "erlang-otp-application-cataloger",
+          "erlang-rebar-lock-cataloger",
+          "file-content-cataloger",
+          "file-digest-cataloger",
+          "file-executable-cataloger",
+          "file-metadata-cataloger",
+          "gguf-cataloger",
+          "github-action-workflow-usage-cataloger",
+          "github-actions-usage-cataloger",
+          "go-module-binary-cataloger",
+          "go-module-file-cataloger",
+          "graalvm-native-image-cataloger",
+          "haskell-cataloger",
+          "homebrew-cataloger",
+          "java-archive-cataloger",
+          "java-gradle-lockfile-cataloger",
+          "java-jvm-cataloger",
+          "java-pom-cataloger",
+          "javascript-lock-cataloger",
+          "linux-kernel-cataloger",
+          "lua-rock-cataloger",
+          "nix-cataloger",
+          "opam-cataloger",
+          "pe-binary-package-cataloger",
+          "php-composer-lock-cataloger",
+          "php-interpreter-cataloger",
+          "php-pear-serialized-cataloger",
+          "portage-cataloger",
+          "python-installed-package-cataloger",
+          "python-package-cataloger",
+          "r-package-cataloger",
+          "rpm-archive-cataloger",
+          "rpm-db-cataloger",
+          "ruby-gemfile-cataloger",
+          "ruby-gemspec-cataloger",
+          "rust-cargo-lock-cataloger",
+          "snap-cataloger",
+          "swift-package-manager-cataloger",
+          "swipl-pack-cataloger",
+          "terraform-lock-cataloger",
+          "wordpress-plugins-cataloger"
+        ]
+      },
+      "data-generation": {
+        "generate-cpes": true
+      },
+      "files": {
+        "content": {
+          "globs": null,
+          "skip-files-above-size": 0
+        },
+        "hashers": [
+          "sha-1",
+          "sha-256"
+        ],
+        "selection": "owned-by-package"
+      },
+      "licenses": {
+        "coverage": 75,
+        "include-content": "none"
+      },
+      "packages": {
+        "binary": [
+          "python-binary",
+          "python-binary-lib",
+          "pypy-binary-lib",
+          "go-binary",
+          "julia-binary",
+          "helm",
+          "redis-binary",
+          "valkey-binary",
+          "nodejs-binary",
+          "busybox-binary",
+          "util-linux-binary",
+          "haproxy-binary",
+          "perl-binary",
+          "php-composer-binary",
+          "httpd-binary",
+          "memcached-binary",
+          "traefik-binary",
+          "arangodb-binary",
+          "postgresql-binary",
+          "mysql-binary",
+          "mysql-binary",
+          "mysql-binary",
+          "xtrabackup-binary",
+          "mariadb-binary",
+          "rust-standard-library-linux",
+          "rust-standard-library-macos",
+          "ruby-binary",
+          "erlang-binary",
+          "erlang-alpine-binary",
+          "erlang-library",
+          "swipl-binary",
+          "dart-binary",
+          "deno-binary",
+          "haskell-ghc-binary",
+          "haskell-cabal-binary",
+          "haskell-stack-binary",
+          "consul-binary",
+          "hashicorp-vault-binary",
+          "nginx-binary",
+          "bash-binary",
+          "openssl-binary",
+          "openldap-search-binary",
+          "qt-qtbase-lib",
+          "gcc-binary",
+          "fluent-bit-binary",
+          "wordpress-cli-binary",
+          "curl-binary",
+          "lighttpd-binary",
+          "proftpd-binary",
+          "zstd-binary",
+          "xz-binary",
+          "gzip-binary",
+          "sqlcipher-binary",
+          "jq-binary",
+          "chrome-binary",
+          "ffmpeg-binary",
+          "ffmpeg-library",
+          "ffmpeg-library",
+          "elixir-binary",
+          "elixir-library",
+          "istio-binary",
+          "istio-binary",
+          "grafana-binary",
+          "grafana-binary",
+          "envoy-binary",
+          "mongodb-binary",
+          "java-binary",
+          "java-jdb-binary"
+        ],
+        "dotnet": {
+          "dep-packages-must-claim-dll": true,
+          "dep-packages-must-have-dll": false,
+          "exclude-project-references": true,
+          "propagate-dll-claims-to-parents": true,
+          "relax-dll-claims-when-bundling-detected": true
+        },
+        "golang": {
+          "local-mod-cache-dir": "/root/go/pkg/mod",
+          "local-vendor-dir": "",
+          "main-module-version": {
+            "from-build-settings": true,
+            "from-contents": false,
+            "from-ld-flags": true
+          },
+          "proxies": [
+            "https://proxy.golang.org",
+            "direct"
+          ],
+          "search-local-mod-cache-licenses": false,
+          "search-local-vendor-licenses": false,
+          "search-remote-licenses": false,
+          "use-packages-lib": true
+        },
+        "java-archive": {
+          "include-indexed-archives": true,
+          "include-unindexed-archives": false,
+          "maven-base-url": "https://repo1.maven.org/maven2",
+          "maven-localrepository-dir": "/root/.m2/repository",
+          "max-parent-recursive-depth": 0,
+          "resolve-transitive-dependencies": false,
+          "use-maven-localrepository": false,
+          "use-network": false
+        },
+        "javascript": {
+          "include-dev-dependencies": false,
+          "npm-base-url": "https://registry.npmjs.org",
+          "search-remote-licenses": false
+        },
+        "linux-kernel": {
+          "catalog-modules": true
+        },
+        "nix": {
+          "capture-owned-files": false
+        },
+        "python": {
+          "guess-unpinned-requirements": false,
+          "pypi-base-url": "https://pypi.org/pypi",
+          "search-remote-licenses": false
+        }
+      },
+      "relationships": {
+        "exclude-binary-packages-with-file-ownership-overlap": true,
+        "package-file-ownership": true,
+        "package-file-ownership-overlap": true
+      },
+      "search": {
+        "scope": "squashed"
+      }
+    }
+  },
+  "schema": {
+    "version": "16.1.3",
+    "url": "https://raw.githubusercontent.com/anchore/syft/main/schema/json/schema-16.1.3.json"
+  }
+}

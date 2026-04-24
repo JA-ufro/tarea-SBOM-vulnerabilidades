@@ -349,21 +349,69 @@ class GrypeAnalyzer:
         vulnerability = vuln.get("vulnerability", {})
         metadata = vuln.get("metadata", {})
 
-        # Determinar severidad (Grype usa CVSS score)
-        cvss_score = metadata.get("cvss", [{}])[0].get("score", 0) if metadata.get("cvss") else 0
-        severity = self._determinar_severidad_por_cvss(cvss_score)
+        # Extraer CVSS y fix preferentemente desde vulnerability.* (estructura real de Grype raw)
+        cvss_score = self._extraer_cvss_score(vulnerability, metadata)
+
+        # Priorizar severidad nativa de Grype/GHSA; usar CVSS como fallback
+        vuln_severity = str(vulnerability.get("severity") or "").strip().lower()
+        if vuln_severity in {"critical", "high", "medium", "low"}:
+            severity = vuln_severity
+        else:
+            severity = self._determinar_severidad_por_cvss(cvss_score)
+
+        fix_version = self._extraer_fix_version(vulnerability, vuln)
 
         return {
             "package_name": artifact.get("name", "unknown"),
             "current_version": artifact.get("version", "unknown"),
             "vuln_id": vulnerability.get("id", "unknown"),
             "vuln_severity": severity,
-            "fix_version": vuln.get("fix", {}).get("versions", ["N/A"])[0] if vuln.get("fix") else "N/A",
+            "fix_version": fix_version,
             "message": vulnerability.get("description", ""),
             "cwe": metadata.get("cwe", "N/A"),
             "cvss_score": cvss_score,
             "type": vuln.get("type", "vulnerability"),
         }
+
+    def _extraer_cvss_score(self, vulnerability: dict, metadata: dict) -> float:
+        """Extrae CVSS score desde campos comunes de Grype, con fallback seguro."""
+        cvss_entries = vulnerability.get("cvss") or metadata.get("cvss") or []
+        if not isinstance(cvss_entries, list):
+            return 0.0
+
+        highest = 0.0
+        for entry in cvss_entries:
+            if not isinstance(entry, dict):
+                continue
+
+            # Formato habitual en output raw: cvss[].metrics.baseScore
+            metrics = entry.get("metrics") or {}
+            candidates = [
+                metrics.get("baseScore"),
+                entry.get("score"),
+            ]
+            for candidate in candidates:
+                try:
+                    score = float(candidate)
+                except (TypeError, ValueError):
+                    continue
+                if score > highest:
+                    highest = score
+
+        return highest
+
+    def _extraer_fix_version(self, vulnerability: dict, vuln_match: dict) -> str:
+        """Extrae la primera versión de fix disponible desde la estructura de Grype."""
+        for container in (vulnerability, vuln_match):
+            fix = container.get("fix") if isinstance(container, dict) else None
+            if not isinstance(fix, dict):
+                continue
+            versions = fix.get("versions") or []
+            if isinstance(versions, list) and versions:
+                first = versions[0]
+                if first:
+                    return str(first)
+        return "N/A"
 
     def _determinar_severidad_por_cvss(self, cvss_score: float) -> str:
         """Mapea CVSS score a nivel de severidad."""

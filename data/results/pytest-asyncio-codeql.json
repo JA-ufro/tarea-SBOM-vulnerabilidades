@@ -1,0 +1,185 @@
+{
+  "total_issues": 12,
+  "issues_by_severity": {
+    "error": 0,
+    "warning": 12,
+    "note": 0
+  },
+  "issues": [
+    {
+      "rule_id": "py/catch-base-exception",
+      "rule_index": 53,
+      "level": "warning",
+      "message": "Except block directly handles BaseException.",
+      "file": "pytest_asyncio/plugin.py",
+      "region": {
+        "startLine": 702,
+        "startColumn": 5,
+        "endColumn": 31
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/procedure-return-value-used",
+      "rule_index": 65,
+      "level": "warning",
+      "message": "The result of [main](1) is used even though it is always None.",
+      "file": "tools/get-version.py",
+      "region": {
+        "startLine": 19,
+        "startColumn": 14,
+        "endColumn": 20
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/import-and-import-from",
+      "rule_index": 85,
+      "level": "warning",
+      "message": "Module 'asyncio' is imported with both 'import' and 'import from'.",
+      "file": "docs/reference/fixtures/event_loop_policy_example.py",
+      "region": {
+        "startLine": 1,
+        "endColumn": 15
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/import-and-import-from",
+      "rule_index": 85,
+      "level": "warning",
+      "message": "Module 'asyncio' is imported with both 'import' and 'import from'.",
+      "file": "docs/reference/fixtures/event_loop_policy_parametrized_example.py",
+      "region": {
+        "startLine": 1,
+        "endColumn": 15
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/import-and-import-from",
+      "rule_index": 85,
+      "level": "warning",
+      "message": "Module 'asyncio' is imported with both 'import' and 'import from'.",
+      "file": "docs/how-to-guides/multiple_loops_example.py",
+      "region": {
+        "startLine": 1,
+        "endColumn": 15
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/import-and-import-from",
+      "rule_index": 85,
+      "level": "warning",
+      "message": "Module 'asyncio' is imported with both 'import' and 'import from'.",
+      "file": "pytest_asyncio/plugin.py",
+      "region": {
+        "startLine": 5,
+        "endColumn": 15
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_asyncio/plugin.py",
+      "region": {
+        "startLine": 164,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_asyncio/plugin.py",
+      "region": {
+        "startLine": 181,
+        "startColumn": 68,
+        "endColumn": 71
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "docs/reference/decorators/pytest_asyncio_fixture_example.py",
+      "region": {
+        "startLine": 5,
+        "startColumn": 60,
+        "endColumn": 63
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "docs/reference/decorators/pytest_asyncio_fixture_example.py",
+      "region": {
+        "startLine": 9,
+        "startColumn": 59,
+        "endColumn": 62
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "docs/reference/decorators/pytest_asyncio_fixture_example.py",
+      "region": {
+        "startLine": 13,
+        "startColumn": 58,
+        "endColumn": 61
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "docs/reference/decorators/pytest_asyncio_fixture_example.py",
+      "region": {
+        "startLine": 17,
+        "startColumn": 60,
+        "endColumn": 63
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    }
+  ],
+  "sarif_metadata": {
+    "version": "2.1.0",
+    "schema_uri": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool": {
+      "name": "CodeQL",
+      "version": "unknown",
+      "information_uri": ""
+    },
+    "tool_name": "CodeQL",
+    "tool_version": "unknown"
+  }
+}

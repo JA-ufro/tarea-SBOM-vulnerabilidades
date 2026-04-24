@@ -1,0 +1,62 @@
+{
+  "total_issues": 3,
+  "issues_by_severity": {
+    "error": 0,
+    "warning": 3,
+    "note": 0
+  },
+  "issues": [
+    {
+      "rule_id": "py/file-not-closed",
+      "rule_index": 50,
+      "level": "warning",
+      "message": "File is opened but is not closed.",
+      "file": "setup.py",
+      "region": {
+        "startLine": 7,
+        "startColumn": 22,
+        "endColumn": 40
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/mixed-returns",
+      "rule_index": 62,
+      "level": "warning",
+      "message": "Mixing implicit and explicit returns may indicate an error, as implicit returns always return None.",
+      "file": "src/pytest_forked/__init__.py",
+      "region": {
+        "startLine": 47,
+        "endColumn": 35
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/uninitialized-local-variable",
+      "rule_index": 110,
+      "level": "warning",
+      "message": "Local variable 'reports' may be used before it is initialized.",
+      "file": "src/pytest_forked/__init__.py",
+      "region": {
+        "startLine": 71,
+        "startColumn": 60,
+        "endColumn": 67
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    }
+  ],
+  "sarif_metadata": {
+    "version": "2.1.0",
+    "schema_uri": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool": {
+      "name": "CodeQL",
+      "version": "unknown",
+      "information_uri": ""
+    },
+    "tool_name": "CodeQL",
+    "tool_version": "unknown"
+  }
+}

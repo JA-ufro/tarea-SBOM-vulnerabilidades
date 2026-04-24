@@ -139,7 +139,7 @@ uv run scripts/add_submodules.py && git submodule update --init --recursive
 
 - **Python 3.11** con `uv` para gestión de dependencias
 - **Syft** para generación de SBOMs
-- **CodeQL CLI 2.25.1** para análisis de seguridad
+- **CodeQL CLI (latest)** para análisis de seguridad
 - **Node.js 20** para análisis de JavaScript
 - **Git** para control de versiones
 

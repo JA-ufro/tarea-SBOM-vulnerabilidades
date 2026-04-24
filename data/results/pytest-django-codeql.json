@@ -1,0 +1,610 @@
+{
+  "total_issues": 42,
+  "issues_by_severity": {
+    "error": 0,
+    "warning": 42,
+    "note": 0
+  },
+  "issues": [
+    {
+      "rule_id": "py/bind-socket-all-network-interfaces",
+      "rule_index": 13,
+      "level": "warning",
+      "message": "'' binds a socket to all interfaces.",
+      "file": "tests/test_fixtures.py",
+      "region": {
+        "startLine": 617,
+        "startColumn": 13,
+        "endColumn": 31
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/mixed-returns",
+      "rule_index": 62,
+      "level": "warning",
+      "message": "Mixing implicit and explicit returns may indicate an error, as implicit returns always return None.",
+      "file": "pytest_django_test/db_router.py",
+      "region": {
+        "startLine": 12,
+        "startColumn": 5,
+        "endColumn": 70
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/mixed-returns",
+      "rule_index": 62,
+      "level": "warning",
+      "message": "Mixing implicit and explicit returns may indicate an error, as implicit returns always return None.",
+      "file": "pytest_django/plugin.py",
+      "region": {
+        "startLine": 764,
+        "startColumn": 9,
+        "endColumn": 44
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/procedure-return-value-used",
+      "rule_index": 65,
+      "level": "warning",
+      "message": "The result of [assertNumQueries](1) is used even though it is always None.",
+      "file": "tests/test_asserts.py",
+      "region": {
+        "startLine": 70,
+        "startColumn": 10,
+        "endColumn": 29
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/not-named-self",
+      "rule_index": 67,
+      "level": "warning",
+      "message": "Normal methods should have at least one parameter (the first of which should be 'self').",
+      "file": "pytest_django/plugin.py",
+      "region": {
+        "startLine": 879,
+        "startColumn": 5,
+        "endColumn": 66
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/polluting-import",
+      "rule_index": 84,
+      "level": "warning",
+      "message": "Import pollutes the enclosing namespace, as the imported module [pytest_django_test.settings_base](1) does not define '__all__'.",
+      "file": "pytest_django_test/settings_mysql.py",
+      "region": {
+        "startLine": 3,
+        "endColumn": 29
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/polluting-import",
+      "rule_index": 84,
+      "level": "warning",
+      "message": "Import pollutes the enclosing namespace, as the imported module [pytest_django_test.settings_base](1) does not define '__all__'.",
+      "file": "pytest_django_test/settings_postgres.py",
+      "region": {
+        "startLine": 3,
+        "endColumn": 29
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/polluting-import",
+      "rule_index": 84,
+      "level": "warning",
+      "message": "Import pollutes the enclosing namespace, as the imported module [pytest_django_test.settings_base](1) does not define '__all__'.",
+      "file": "pytest_django_test/settings_sqlite.py",
+      "region": {
+        "startLine": 1,
+        "endColumn": 29
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/polluting-import",
+      "rule_index": 84,
+      "level": "warning",
+      "message": "Import pollutes the enclosing namespace, as the imported module [pytest_django_test.settings_base](1) does not define '__all__'.",
+      "file": "pytest_django_test/settings_sqlite_file.py",
+      "region": {
+        "startLine": 3,
+        "endColumn": 29
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 75,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 81,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 90,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 98,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 105,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 113,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 120,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 126,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 133,
+        "startColumn": 15,
+        "endColumn": 18
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 140,
+        "startColumn": 15,
+        "endColumn": 18
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 149,
+        "startColumn": 15,
+        "endColumn": 18
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 155,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 161,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 168,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 175,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 181,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 187,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 193,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 199,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 208,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 216,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 221,
+        "startColumn": 40,
+        "endColumn": 43
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 226,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 234,
+        "startColumn": 8,
+        "endColumn": 11
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 242,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "pytest_django/asserts.py",
+      "region": {
+        "startLine": 245,
+        "startColumn": 55,
+        "endColumn": 58
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "tests/helpers.py",
+      "region": {
+        "startLine": 13,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "tests/helpers.py",
+      "region": {
+        "startLine": 16,
+        "startColumn": 9,
+        "endColumn": 12
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/implicit-string-concatenation-in-list",
+      "rule_index": 158,
+      "level": "warning",
+      "message": "Implicit string concatenation. Maybe missing a comma?",
+      "file": "tests/test_database.py",
+      "region": {
+        "startLine": 438,
+        "startColumn": 13,
+        "endLine": 439,
+        "endColumn": 71
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/implicit-string-concatenation-in-list",
+      "rule_index": 158,
+      "level": "warning",
+      "message": "Implicit string concatenation. Maybe missing a comma?",
+      "file": "tests/test_django_configurations.py",
+      "region": {
+        "startLine": 47,
+        "startColumn": 13,
+        "endLine": 48,
+        "endColumn": 51
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/implicit-string-concatenation-in-list",
+      "rule_index": 158,
+      "level": "warning",
+      "message": "Implicit string concatenation. Maybe missing a comma?",
+      "file": "tests/test_django_configurations.py",
+      "region": {
+        "startLine": 81,
+        "startColumn": 13,
+        "endLine": 82,
+        "endColumn": 51
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/implicit-string-concatenation-in-list",
+      "rule_index": 158,
+      "level": "warning",
+      "message": "Implicit string concatenation. Maybe missing a comma?",
+      "file": "tests/test_django_configurations.py",
+      "region": {
+        "startLine": 114,
+        "startColumn": 13,
+        "endLine": 115,
+        "endColumn": 51
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/implicit-string-concatenation-in-list",
+      "rule_index": 158,
+      "level": "warning",
+      "message": "Implicit string concatenation. Maybe missing a comma?",
+      "file": "tests/test_django_configurations.py",
+      "region": {
+        "startLine": 148,
+        "startColumn": 13,
+        "endLine": 149,
+        "endColumn": 55
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    }
+  ],
+  "sarif_metadata": {
+    "version": "2.1.0",
+    "schema_uri": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool": {
+      "name": "CodeQL",
+      "version": "unknown",
+      "information_uri": ""
+    },
+    "tool_name": "CodeQL",
+    "tool_version": "unknown"
+  }
+}

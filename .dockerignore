@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ipynb_checkpoints
+
+data/repos
+data/results
+data/frontend.sqlite3
+
+_docs
+_proc
+dist
+build

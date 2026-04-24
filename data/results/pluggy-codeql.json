@@ -1,0 +1,800 @@
+{
+  "total_issues": 56,
+  "issues_by_severity": {
+    "error": 0,
+    "warning": 56,
+    "note": 0
+  },
+  "issues": [
+    {
+      "rule_id": "py/empty-except",
+      "rule_index": 51,
+      "level": "warning",
+      "message": "'except' clause does nothing but pass and there is no explanatory comment.",
+      "file": "docs/examples/eggsample-spam/eggsample_spam.py",
+      "region": {
+        "startLine": 19,
+        "startColumn": 5,
+        "endColumn": 21
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/catch-base-exception",
+      "rule_index": 53,
+      "level": "warning",
+      "message": "Except block directly handles BaseException.",
+      "file": "src/pluggy/_callers.py",
+      "region": {
+        "startLine": 44,
+        "startColumn": 5,
+        "endColumn": 33
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/catch-base-exception",
+      "rule_index": 53,
+      "level": "warning",
+      "message": "Except block directly handles BaseException.",
+      "file": "src/pluggy/_callers.py",
+      "region": {
+        "startLine": 131,
+        "startColumn": 5,
+        "endColumn": 33
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/catch-base-exception",
+      "rule_index": 53,
+      "level": "warning",
+      "message": "Except block directly handles BaseException.",
+      "file": "src/pluggy/_callers.py",
+      "region": {
+        "startLine": 166,
+        "startColumn": 13,
+        "endColumn": 39
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/catch-base-exception",
+      "rule_index": 53,
+      "level": "warning",
+      "message": "Except block directly handles BaseException.",
+      "file": "src/pluggy/_result.py",
+      "region": {
+        "startLine": 63,
+        "startColumn": 9,
+        "endColumn": 37
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/catch-base-exception",
+      "rule_index": 53,
+      "level": "warning",
+      "message": "Except block directly handles BaseException.",
+      "file": "testing/test_multicall.py",
+      "region": {
+        "startLine": 279,
+        "startColumn": 9,
+        "endColumn": 37
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/catch-base-exception",
+      "rule_index": 53,
+      "level": "warning",
+      "message": "Except block directly handles BaseException.",
+      "file": "testing/test_multicall.py",
+      "region": {
+        "startLine": 289,
+        "startColumn": 9,
+        "endColumn": 37
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/mixed-returns",
+      "rule_index": 62,
+      "level": "warning",
+      "message": "Mixing implicit and explicit returns may indicate an error, as implicit returns always return None.",
+      "file": "testing/test_multicall.py",
+      "region": {
+        "startLine": 457,
+        "startColumn": 5,
+        "endColumn": 14
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/not-named-self",
+      "rule_index": 67,
+      "level": "warning",
+      "message": "Normal methods should have 'self', rather than 'arg1', as their first parameter.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 307,
+        "startColumn": 9,
+        "endColumn": 38
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/not-named-self",
+      "rule_index": 67,
+      "level": "warning",
+      "message": "Normal methods should have 'self', rather than 'arg1', as their first parameter.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 311,
+        "startColumn": 9,
+        "endColumn": 38
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/not-named-self",
+      "rule_index": 67,
+      "level": "warning",
+      "message": "Normal methods should have 'self', rather than 'arg1', as their first parameter.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 315,
+        "startColumn": 9,
+        "endColumn": 38
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unexpected-raise-in-special-method",
+      "rule_index": 68,
+      "level": "warning",
+      "message": "This method always raises [Exception](1) - should raise an AttributeError instead.",
+      "file": "testing/test_details.py",
+      "region": {
+        "startLine": 138,
+        "startColumn": 9,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/import-and-import-from",
+      "rule_index": 85,
+      "level": "warning",
+      "message": "Module 'pluggy' is imported with both 'import' and 'import from'.",
+      "file": "testing/test_details.py",
+      "region": {
+        "startLine": 5,
+        "endColumn": 14
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/repeated-import",
+      "rule_index": 86,
+      "level": "warning",
+      "message": "This import of module importlib.metadata is redundant, as it was previously imported [on line 33](1).",
+      "file": "src/pluggy/_manager.py",
+      "region": {
+        "startLine": 406,
+        "startColumn": 9,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/attribute-shadows-method",
+      "rule_index": 90,
+      "level": "warning",
+      "message": "This method is shadowed by [attribute _hookimpls](1) in superclass [HookCaller](2). (read-only property may cause an error if written to in the superclass)",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 619,
+        "startColumn": 5,
+        "endColumn": 44
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/attribute-shadows-method",
+      "rule_index": 90,
+      "level": "warning",
+      "message": "This method is shadowed by [attribute spec](1) in superclass [HookCaller](2). (read-only property may cause an error if written to in the superclass)",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 627,
+        "startColumn": 5,
+        "endColumn": 39
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/attribute-shadows-method",
+      "rule_index": 90,
+      "level": "warning",
+      "message": "This method is shadowed by [attribute _call_history](1) in superclass [HookCaller](2). (read-only property may cause an error if written to in the superclass)",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 631,
+        "startColumn": 5,
+        "endColumn": 52
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/missing-call-to-init",
+      "rule_index": 91,
+      "level": "warning",
+      "message": "This class does not call [HookCaller.__init__](1) during initialization. ([_SubsetHookCaller.__init__](2) may be missing a call to a base class __init__)",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 593,
+        "endColumn": 37
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unused-local-variable",
+      "rule_index": 109,
+      "level": "warning",
+      "message": "Variable i is not used.",
+      "file": "testing/test_helpers.py",
+      "region": {
+        "startLine": 13,
+        "startColumn": 9,
+        "endColumn": 10
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/uninitialized-local-variable",
+      "rule_index": 110,
+      "level": "warning",
+      "message": "Local variable 'tb1' may be used before it is initialized.",
+      "file": "testing/test_result.py",
+      "region": {
+        "startLine": 27,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/uninitialized-local-variable",
+      "rule_index": 110,
+      "level": "warning",
+      "message": "Local variable 'tb2' may be used before it is initialized.",
+      "file": "testing/test_result.py",
+      "region": {
+        "startLine": 27,
+        "startColumn": 28,
+        "endColumn": 31
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/uninitialized-local-variable",
+      "rule_index": 110,
+      "level": "warning",
+      "message": "Local variable 'tb3' may be used before it is initialized.",
+      "file": "testing/test_result.py",
+      "region": {
+        "startLine": 27,
+        "startColumn": 40,
+        "endColumn": 43
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/undefined-export",
+      "rule_index": 112,
+      "level": "warning",
+      "message": "The name '__version__' is exported by __all__ but is not defined.",
+      "file": "src/pluggy/__init__.py",
+      "region": {
+        "startLine": 2,
+        "startColumn": 5,
+        "endColumn": 18
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unused-global-variable",
+      "rule_index": 117,
+      "level": "warning",
+      "message": "The global variable '_HookRelay' is not used.",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 374,
+        "endColumn": 11
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unused-global-variable",
+      "rule_index": 117,
+      "level": "warning",
+      "message": "The global variable '_HookCaller' is not used.",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 590,
+        "endColumn": 12
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unused-global-variable",
+      "rule_index": 117,
+      "level": "warning",
+      "message": "The global variable '_Result' is not used.",
+      "file": "src/pluggy/_result.py",
+      "region": {
+        "startLine": 107,
+        "endColumn": 8
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 99,
+        "startColumn": 14,
+        "endColumn": 17
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 109,
+        "startColumn": 30,
+        "endColumn": 33
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 188,
+        "startColumn": 14,
+        "endColumn": 17
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 200,
+        "startColumn": 30,
+        "endColumn": 33
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pluggy/_hooks.py",
+      "region": {
+        "startLine": 370,
+        "startColumn": 57,
+        "endColumn": 60
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 214,
+        "startColumn": 23,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 219,
+        "startColumn": 23,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 224,
+        "startColumn": 23,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 235,
+        "startColumn": 23,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 240,
+        "startColumn": 23,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 251,
+        "startColumn": 23,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 256,
+        "startColumn": 24,
+        "endColumn": 27
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 261,
+        "startColumn": 24,
+        "endColumn": 27
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_hookcaller.py",
+      "region": {
+        "startLine": 285,
+        "startColumn": 24,
+        "endColumn": 27
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 185,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 227,
+        "startColumn": 36,
+        "endColumn": 39
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 240,
+        "startColumn": 36,
+        "endColumn": 39
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 269,
+        "startColumn": 36,
+        "endColumn": 39
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 437,
+        "startColumn": 13,
+        "endColumn": 18
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 535,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 538,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 544,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 547,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 551,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 555,
+        "startColumn": 31,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 825,
+        "startColumn": 49,
+        "endColumn": 52
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 861,
+        "startColumn": 49,
+        "endColumn": 52
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_pluginmanager.py",
+      "region": {
+        "startLine": 864,
+        "startColumn": 51,
+        "endColumn": 54
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_result.py",
+      "region": {
+        "startLine": 8,
+        "startColumn": 9,
+        "endColumn": 14
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "testing/test_warnings.py",
+      "region": {
+        "startLine": 32,
+        "startColumn": 13,
+        "endColumn": 18
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    }
+  ],
+  "sarif_metadata": {
+    "version": "2.1.0",
+    "schema_uri": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool": {
+      "name": "CodeQL",
+      "version": "unknown",
+      "information_uri": ""
+    },
+    "tool_name": "CodeQL",
+    "tool_version": "unknown"
+  }
+}

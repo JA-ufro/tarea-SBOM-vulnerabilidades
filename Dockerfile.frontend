@@ -1,0 +1,42 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    git \
+    unzip \
+    gnupg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Node.js is required by CodeQL for JavaScript analysis.
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get update && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Syft and Grype CLIs.
+RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin \
+    && curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
+
+# Install latest CodeQL CLI.
+RUN curl -sSfL https://github.com/github/codeql-cli-binaries/releases/latest/download/codeql-linux64.zip -o /tmp/codeql.zip \
+    && unzip -q /tmp/codeql.zip -d /usr/local \
+    && ln -s /usr/local/codeql/codeql /usr/local/bin/codeql \
+    && rm /tmp/codeql.zip
+
+# Python deps required by the FastAPI frontend.
+RUN pip install --no-cache-dir \
+    fastapi>=0.115.0 \
+    uvicorn>=0.34.0 \
+    jinja2>=3.1.0 \
+    python-multipart>=0.0.9
+
+COPY . /app
+
+EXPOSE 8000
+
+CMD ["uvicorn", "webapp.app:app", "--host", "0.0.0.0", "--port", "8000"]

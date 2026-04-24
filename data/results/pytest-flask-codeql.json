@@ -1,0 +1,131 @@
+{
+  "total_issues": 8,
+  "issues_by_severity": {
+    "error": 0,
+    "warning": 8,
+    "note": 0
+  },
+  "issues": [
+    {
+      "rule_id": "py/bind-socket-all-network-interfaces",
+      "rule_index": 13,
+      "level": "warning",
+      "message": "'' binds a socket to all interfaces.",
+      "file": "src/pytest_flask/fixtures.py",
+      "region": {
+        "startLine": 73,
+        "startColumn": 9,
+        "endColumn": 24
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/import-and-import-from",
+      "rule_index": 85,
+      "level": "warning",
+      "message": "Module 'multiprocessing' is imported with both 'import' and 'import from'.",
+      "file": "src/pytest_flask/live_server.py",
+      "region": {
+        "startLine": 2,
+        "endColumn": 23
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unused-import",
+      "rule_index": 88,
+      "level": "warning",
+      "message": "Import of 'request' is not used.",
+      "file": "tests/test_fixtures.py",
+      "region": {
+        "startLine": 2,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unused-global-variable",
+      "rule_index": 117,
+      "level": "warning",
+      "message": "The global variable 'html_theme_path' is not used.",
+      "file": "docs/conf.py",
+      "region": {
+        "startLine": 104,
+        "startColumn": 5,
+        "endColumn": 20
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_flask/live_server.py",
+      "region": {
+        "startLine": 25,
+        "startColumn": 16,
+        "endColumn": 19
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_flask/plugin.py",
+      "region": {
+        "startLine": 35,
+        "startColumn": 43,
+        "endColumn": 46
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_flask/plugin.py",
+      "region": {
+        "startLine": 37,
+        "startColumn": 43,
+        "endColumn": 46
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/comparison-of-identical-expressions",
+      "rule_index": 159,
+      "level": "warning",
+      "message": "Comparison of identical values; use cmath.isnan() if testing for not-a-number.",
+      "file": "tests/test_json_response.py",
+      "region": {
+        "startLine": 15,
+        "startColumn": 16,
+        "endColumn": 26
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    }
+  ],
+  "sarif_metadata": {
+    "version": "2.1.0",
+    "schema_uri": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool": {
+      "name": "CodeQL",
+      "version": "unknown",
+      "information_uri": ""
+    },
+    "tool_name": "CodeQL",
+    "tool_version": "unknown"
+  }
+}

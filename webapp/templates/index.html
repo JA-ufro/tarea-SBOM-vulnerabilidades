@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard de Vulnerabilidades</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>Security Orchestrator</h1>
+      <p>Pipeline y analitica de SBOM, CodeQL y Grype con persistencia local.</p>
+    </div>
+    <div class="hero-state">
+      <strong>Estado pipeline:</strong>
+      <span id="pipeline-status-chip" class="chip {{ pipeline.status }}">{{ pipeline.status }}</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab {% if tab == 'pipeline' %}active{% endif %}" href="/?tab=pipeline">Pipeline</a>
+    <a class="tab {% if tab == 'analysis' %}active{% endif %}" href="/?tab=analysis">Analisis General</a>
+    <a class="tab {% if tab == 'grype' %}active{% endif %}" href="/?tab=grype">Analisis Grype</a>
+    <a class="tab {% if tab == 'codeql' %}active{% endif %}" href="/?tab=codeql">Analisis CodeQL</a>
+  </nav>
+
+  <main>
+    {% if tab == 'pipeline' %}
+    <section class="panel">
+      <h2>Orquestacion de analisis</h2>
+      <p class="muted">Si ya existen archivos en <code>data/results</code>, no necesitas ejecutar de nuevo: usa la pestana Analisis directamente.</p>
+
+      <div class="actions">
+        <button data-action="sync" class="btn warning">Sincronizar repos (destructivo)</button>
+        <button data-action="sbom" class="btn">Generar SBOM</button>
+        <button data-action="codeql" class="btn">Generar CodeQL</button>
+        <button data-action="grype" class="btn">Generar Grype</button>
+        <button data-action="all" class="btn primary">Ejecutar todo</button>
+        <button id="reimport-btn" class="btn ghost">Reimportar desde data/results</button>
+      </div>
+
+      <div class="pipeline-status">
+        <h3>Estado en vivo</h3>
+        <p><strong>Paso actual:</strong> <span id="pipeline-step">{{ pipeline.current_step or 'sin actividad' }}</span></p>
+        <p><strong>Inicio:</strong> <span id="pipeline-start">{{ pipeline.started_at or '-' }}</span></p>
+        <p><strong>Fin:</strong> <span id="pipeline-end">{{ pipeline.finished_at or '-' }}</span></p>
+      </div>
+
+      <h3>Logs</h3>
+      <pre id="pipeline-logs" class="logs">{% for line in pipeline.logs %}{{ line }}
+{% endfor %}</pre>
+    </section>
+    {% endif %}
+
+    {% if tab == 'analysis' %}
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Analisis cuantitativo consolidado</h2>
+        <form method="get" class="filters">
+          <input type="hidden" name="tab" value="analysis">
+          <label>Run
+            <select name="run_id">
+              {% for run in runs %}
+                <option value="{{ run.id }}" {% if selected_run == run.id %}selected{% endif %}>#{{ run.id }} - {{ run.status }} - {{ run.started_at }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <input type="hidden" name="grype_repo" value="{{ selected_grype_repo }}">
+          <input type="hidden" name="codeql_repo" value="{{ selected_codeql_repo }}">
+          <button class="btn" type="submit">Aplicar</button>
+        </form>
+      </div>
+
+      {% if not analysis_ready %}
+      <div class="empty">
+        <p>No hay datos persistidos aun.</p>
+        <p>Si ya tienes resultados JSON, ve a la pestana Pipeline y usa <strong>Reimportar desde data/results</strong>.</p>
+      </div>
+      {% else %}
+      <div class="kpis">
+        <article>
+          <h3>Repos analizados</h3>
+          <p>{{ summary.repos_count }}</p>
+        </article>
+        <article>
+          <h3>Dependencias (SBOM)</h3>
+          <p>{{ summary.total_dependencies }}</p>
+        </article>
+        <article>
+          <h3>Vulnerabilidades (Grype)</h3>
+          <p>{{ summary.total_grype_vulns }}</p>
+        </article>
+        <article>
+          <h3>Issues (CodeQL)</h3>
+          <p>{{ summary.total_codeql_issues }}</p>
+        </article>
+      </div>
+
+      <section class="chart-card">
+        <h3>Comparacion por repositorio</h3>
+        <div class="metric-filters" id="chart-metric-filters">
+          <label><input type="checkbox" data-dataset="0" checked> total_dependencies</label>
+          <label><input type="checkbox" data-dataset="1" checked> total_grype_vulns</label>
+          <label><input type="checkbox" data-dataset="2" checked> total_codeql_issues</label>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="repo-comparison-chart" data-by-repo='{{ by_repo|tojson }}'></canvas>
+        </div>
+      </section>
+
+      <div class="split">
+        <section>
+          <h3>Consolidado por repositorio</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Repo</th>
+                <th>Dependencias</th>
+                <th>Grype</th>
+                <th>CodeQL</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in by_repo %}
+              <tr>
+                <td>{{ row.repo }}</td>
+                <td>{{ row.total_dependencies }}</td>
+                <td>{{ row.total_grype_vulns }}</td>
+                <td>{{ row.total_codeql_issues }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h3>Distribucion Grype (global)</h3>
+          <table>
+            <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
+            <tbody>
+              {% for row in grype_severity %}
+              <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          <h3>Niveles CodeQL (global)</h3>
+          <table>
+            <thead><tr><th>Nivel</th><th>Cantidad</th></tr></thead>
+            <tbody>
+              {% for row in codeql_levels %}
+              <tr><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if tab == 'grype' %}
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Analisis Grype</h2>
+        <form method="get" class="filters">
+          <input type="hidden" name="tab" value="grype">
+          <label>Run
+            <select name="run_id">
+              {% for run in runs %}
+                <option value="{{ run.id }}" {% if selected_run == run.id %}selected{% endif %}>#{{ run.id }} - {{ run.status }} - {{ run.started_at }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>Repositorio
+            <select name="grype_repo">
+              <option value="all" {% if selected_grype_repo == 'all' %}selected{% endif %}>Todos</option>
+              {% for r in repo_options %}
+                <option value="{{ r }}" {% if selected_grype_repo == r %}selected{% endif %}>{{ r }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <input type="hidden" name="codeql_repo" value="{{ selected_codeql_repo }}">
+          <button class="btn" type="submit">Aplicar</button>
+        </form>
+      </div>
+
+      {% if not analysis_ready %}
+      <div class="empty">
+        <p>No hay datos persistidos aun.</p>
+      </div>
+      {% else %}
+      <section>
+        <h3>Distribucion de severidad</h3>
+        <table>
+          <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
+          <tbody>
+            {% for row in grype_severity %}
+            <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3>Vulnerabilidades deduplicadas por ID/CVE</h3>
+        <p class="muted">Si una vulnerabilidad aparece en multiples repos, se muestra una sola fila y la columna repos lista todos los afectados.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID principal</th>
+              <th>CVE</th>
+              <th>Severidad</th>
+              <th>CVSS</th>
+              <th>Fix</th>
+              <th>Repos</th>
+              <th>Paquetes</th>
+              <th>Descripcion</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for v in grype_vulns %}
+            <tr>
+              <td>{{ v.vuln_id }}</td>
+              <td>{{ v.cve_id or '-' }}</td>
+              <td><span class="badge {{ v.severity }}">{{ v.severity }}</span></td>
+              <td>{% if v.cvss_score and v.cvss_score > 0 %}{{ '%.1f'|format(v.cvss_score) }}{% else %}-{% endif %}</td>
+              <td>{{ v.fix_version }}</td>
+              <td class="wrap">{{ v.repos_text }}</td>
+              <td class="wrap">{{ v.packages_text }}</td>
+              <td class="wrap">{{ v.description }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if tab == 'codeql' %}
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Analisis CodeQL</h2>
+        <form method="get" class="filters">
+          <input type="hidden" name="tab" value="codeql">
+          <label>Run
+            <select name="run_id">
+              {% for run in runs %}
+                <option value="{{ run.id }}" {% if selected_run == run.id %}selected{% endif %}>#{{ run.id }} - {{ run.status }} - {{ run.started_at }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>Repositorio
+            <select name="codeql_repo">
+              <option value="all" {% if selected_codeql_repo == 'all' %}selected{% endif %}>Todos</option>
+              {% for r in repo_options %}
+                <option value="{{ r }}" {% if selected_codeql_repo == r %}selected{% endif %}>{{ r }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <input type="hidden" name="grype_repo" value="{{ selected_grype_repo }}">
+          <button class="btn" type="submit">Aplicar</button>
+        </form>
+      </div>
+
+      {% if not analysis_ready %}
+      <div class="empty">
+        <p>No hay datos persistidos aun.</p>
+      </div>
+      {% else %}
+      <section class="split">
+        <div>
+          <h3>Issues por repositorio</h3>
+          <table>
+            <thead><tr><th>Repo</th><th>Total issues</th></tr></thead>
+            <tbody>
+              {% for row in by_repo %}
+              <tr><td>{{ row.repo }}</td><td>{{ row.total_codeql_issues }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Distribucion por nivel</h3>
+          <table>
+            <thead><tr><th>Nivel</th><th>Cantidad</th></tr></thead>
+            <tbody>
+              {% for row in codeql_levels %}
+              <tr><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h3>Reglas CodeQL mas frecuentes</h3>
+        <table>
+          <thead><tr><th>Regla</th><th>Nivel</th><th>Cantidad</th></tr></thead>
+          <tbody>
+            {% for row in codeql_rules %}
+            <tr><td>{{ row.rule_id }}</td><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3>Detalle de warnings/issues CodeQL</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Repo</th>
+              <th>Regla</th>
+              <th>Nivel</th>
+              <th>Archivo</th>
+              <th>Linea</th>
+              <th>Descripcion</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for issue in codeql_issues %}
+            <tr>
+              <td>{{ issue.repo }}</td>
+              <td>{{ issue.rule_id }}</td>
+              <td>{{ issue.level }}</td>
+              <td class="wrap">{{ issue.file }}</td>
+              <td>{{ issue.start_line or '-' }}</td>
+              <td class="wrap">{{ issue.message }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      {% endif %}
+    </section>
+    {% endif %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

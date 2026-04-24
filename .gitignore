@@ -130,6 +130,8 @@ Thumbs.db
 .idea
 .vscode/
 AGENTS.md
+data/frontend.sqlite3
+data/frontend.sqlite3-*
 
 # pytest
 .pytest_cache

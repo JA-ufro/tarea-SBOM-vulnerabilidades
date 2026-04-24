@@ -20,8 +20,8 @@ RUN rm -f /etc/apt/sources.list.d/yarn.list && \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install CodeQL CLI
-RUN curl -sSfL https://github.com/github/codeql-cli-binaries/releases/download/v2.25.1/codeql-linux64.zip -o /tmp/codeql.zip \
+# Install latest CodeQL CLI
+RUN curl -sSfL https://github.com/github/codeql-cli-binaries/releases/latest/download/codeql-linux64.zip -o /tmp/codeql.zip \
     && unzip -q /tmp/codeql.zip -d /usr/local \
     && chmod +x /usr/local/codeql/codeql \
     && ln -s /usr/local/codeql/codeql /usr/local/bin/codeql \

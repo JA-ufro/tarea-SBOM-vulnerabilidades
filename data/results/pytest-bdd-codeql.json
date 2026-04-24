@@ -1,0 +1,189 @@
+{
+  "total_issues": 12,
+  "issues_by_severity": {
+    "error": 0,
+    "warning": 12,
+    "note": 0
+  },
+  "issues": [
+    {
+      "rule_id": "py/empty-except",
+      "rule_index": 51,
+      "level": "warning",
+      "message": "'except' clause does nothing but pass and there is no explanatory comment.",
+      "file": "src/pytest_bdd/generation.py",
+      "region": {
+        "startLine": 202,
+        "startColumn": 21,
+        "endColumn": 39
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/empty-except",
+      "rule_index": 51,
+      "level": "warning",
+      "message": "'except' clause does nothing but pass and there is no explanatory comment.",
+      "file": "src/pytest_bdd/scripts.py",
+      "region": {
+        "startLine": 37,
+        "startColumn": 5,
+        "endColumn": 20
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/mixed-returns",
+      "rule_index": 62,
+      "level": "warning",
+      "message": "Mixing implicit and explicit returns may indicate an error, as implicit returns always return None.",
+      "file": "src/pytest_bdd/gherkin_terminal_reporter.py",
+      "region": {
+        "startLine": 50,
+        "startColumn": 5,
+        "endColumn": 68
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/uninitialized-local-variable",
+      "rule_index": 110,
+      "level": "warning",
+      "message": "Local variable 'word_markup' may be used before it is initialized.",
+      "file": "src/pytest_bdd/gherkin_terminal_reporter.py",
+      "region": {
+        "startLine": 68,
+        "startColumn": 27,
+        "endColumn": 38
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/redundant-assignment",
+      "rule_index": 126,
+      "level": "warning",
+      "message": "This assignment assigns a variable to itself.",
+      "file": "src/pytest_bdd/scenario.py",
+      "region": {
+        "startLine": 374,
+        "startColumn": 5,
+        "endColumn": 34
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_bdd/parsers.py",
+      "region": {
+        "startLine": 25,
+        "startColumn": 9,
+        "endColumn": 12
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_bdd/parsers.py",
+      "region": {
+        "startLine": 30,
+        "startColumn": 9,
+        "endColumn": 12
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_bdd/parsers.py",
+      "region": {
+        "startLine": 107,
+        "startColumn": 43,
+        "endColumn": 46
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_bdd/parsers.py",
+      "region": {
+        "startLine": 111,
+        "startColumn": 56,
+        "endColumn": 59
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_bdd/utils.py",
+      "region": {
+        "startLine": 94,
+        "startColumn": 93,
+        "endColumn": 96
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/ineffectual-statement",
+      "rule_index": 134,
+      "level": "warning",
+      "message": "This statement has no effect.",
+      "file": "src/pytest_bdd/utils.py",
+      "region": {
+        "startLine": 96,
+        "startColumn": 106,
+        "endColumn": 109
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/super-not-enclosing-class",
+      "rule_index": 163,
+      "level": "warning",
+      "message": "First argument to super() should be cfparse.",
+      "file": "src/pytest_bdd/parsers.py",
+      "region": {
+        "startLine": 84,
+        "startColumn": 9,
+        "endColumn": 27
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    }
+  ],
+  "sarif_metadata": {
+    "version": "2.1.0",
+    "schema_uri": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool": {
+      "name": "CodeQL",
+      "version": "unknown",
+      "information_uri": ""
+    },
+    "tool_name": "CodeQL",
+    "tool_version": "unknown"
+  }
+}
