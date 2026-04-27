@@ -2,15 +2,21 @@
 
 # Ciberseguridad 2026
 
-> Proyecto de orquestación de seguridad para generación de SBOM y análisis de vulnerabilidades.
+> Proyecto de orquestacion de seguridad para generacion de SBOM, analisis de vulnerabilidades y revision de workflows de CI/CD.
 
-Este repositorio automatiza tres etapas de análisis sobre múltiples repositorios de GitHub:
+Este repositorio implementa la actividad de analisis de vulnerabilidades sobre una organizacion GitHub, integrando tres dimensiones:
 
-1. Generar artefactos SBOM con Syft.
-2. Analizar código fuente con CodeQL.
-3. Analizar vulnerabilidades de dependencias con Grype.
+1. **Inventario de dependencias (SBOM)** con Syft.
+2. **Vulnerabilidades de dependencias (SCA)** con Grype.
+3. **Vulnerabilidades de codigo fuente y workflows** con CodeQL + zizmor.
 
-El conjunto objetivo por defecto actualmente es de 20 repositorios activos de `pytest-dev`, configurados en `data/repos.json`.
+El conjunto objetivo actual corresponde a 5 repositorios de `FlowiseAI`, definidos en `data/repos.json`.
+
+## Contexto y justificacion: FlowiseAI
+
+Se eligio **FlowiseAI** por su relacion directa con casos recientes de **ejecucion remota de codigo** y **explotacion activa** (2025-2026), alineados con la fila seleccionada de la actividad.
+
+Para mantener un criterio observable y reproducible, se analizaron los 5 repositorios mas populares de la organizacion por estrellas: `Flowise`, `FlowiseChatEmbed`, `FlowiseDocs`, `FlowiseEmbedReact`, `FlowisePy`.
 
 ## Estructura del proyecto
 
@@ -23,50 +29,57 @@ El conjunto objetivo por defecto actualmente es de 20 repositorios activos de `p
 - `scripts/generate_grype.py`: ejecuta Grype y guarda salidas raw + normalizadas.
 - `webapp/`: dashboard FastAPI para controlar pipeline y explorar resultados.
 
-## Orden recomendado de ejecución
+## Ejecucion recomendada (prioridad: Docker)
 
-En una ejecución limpia, usa este orden:
+La forma mas estable de correr todo es con Docker Compose, porque ya incluye Syft, Grype, CodeQL, Node 20 y zizmor.
 
-```bash
-python scripts/add_submodules.py
-python scripts/generate_sboms.py
-python scripts/generate_codeql.py
-python scripts/generate_grype.py
-```
-
-Diagnóstico:
-
-```bash
-python scripts/generate_codeql.py --diagnose
-python scripts/generate_grype.py --diagnose
-```
-
-Vista previa segura (sin ejecutar):
-
-```bash
-python scripts/generate_sboms.py --dry-run
-python scripts/generate_codeql.py --dry-run
-python scripts/generate_grype.py --dry-run
-```
-
-## Ejecución con Docker Compose
-
-Levanta el contenedor del dashboard:
+1. Levantar frontend/herramientas:
 
 ```bash
 docker compose up --build -d
 ```
 
-Ejecuta el pipeline completo dentro del contenedor:
+2. Ejecutar pipeline completo dentro del contenedor (orden canonico):
 
 ```bash
-docker compose exec frontend python scripts/add_submodules.py
-docker compose exec frontend python scripts/generate_sboms.py
-docker compose exec frontend python scripts/generate_codeql.py
-docker compose exec frontend python scripts/generate_grype.py
+docker compose exec frontend uv run scripts/add_submodules.py
+docker compose exec frontend uv run scripts/generate_sboms.py
+docker compose exec frontend uv run scripts/generate_codeql.py
+docker compose exec frontend uv run scripts/generate_grype.py
+docker compose exec frontend uv run scripts/generate_workflows.py
 ```
 
-Abre la interfaz en `http://localhost:8000`.
+3. Abrir dashboard en `http://localhost:8000` y, si aplica, usar **Reimportar desde data/results**.
+
+Diagnosticos utiles:
+
+```bash
+docker compose exec frontend uv run scripts/generate_codeql.py --diagnose
+docker compose exec frontend uv run scripts/generate_grype.py --diagnose
+docker compose exec frontend uv run scripts/generate_workflows.py --diagnose
+```
+
+Vista previa segura (sin ejecutar escaneos):
+
+```bash
+docker compose exec frontend uv run scripts/generate_sboms.py --dry-run
+docker compose exec frontend uv run scripts/generate_codeql.py --dry-run
+docker compose exec frontend uv run scripts/generate_grype.py --dry-run
+docker compose exec frontend uv run scripts/generate_workflows.py --dry-run
+```
+
+## Ejecucion local (sin Docker)
+
+Si trabajas fuera de contenedor, usa `uv` para mantener consistencia de entorno:
+
+```bash
+uv sync
+uv run scripts/add_submodules.py
+uv run scripts/generate_sboms.py
+uv run scripts/generate_codeql.py
+uv run scripts/generate_grype.py
+uv run scripts/generate_workflows.py
+```
 
 ## Dashboard FastAPI
 

@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from typing import Any
 
 
 RUTA_BASE_CODEQL = Path(__file__).resolve().parents[1]
@@ -83,8 +84,8 @@ class CodeQLAnalyzer:
 
         return repositorios
 
-    def run_codeql(self, repo_path: str) -> str:
-        """Ejecuta CodeQL y devuelve el análisis en formato SARIF JSON."""
+    def run_codeql(self, repo_path: str) -> list[tuple[str, str]]:
+        """Ejecuta CodeQL y devuelve una lista de tuplas (lenguaje, SARIF JSON)."""
         ruta_repo = self.project_root / repo_path
 
         if not ruta_repo.exists():
@@ -96,32 +97,34 @@ class CodeQLAnalyzer:
         if not any(ruta_repo.iterdir()):
             raise ValueError(f"El repositorio esta vacio: {ruta_repo}")
 
-        # Detectar lenguaje por extensiones de archivo
-        # (CodeQL falla sin metadatos Git, así que hacemos detección simple)
-        lenguaje = self._detectar_lenguaje_simple(ruta_repo)
-        if not lenguaje:
+        lenguajes = self._detectar_lenguajes(ruta_repo)
+        if not lenguajes:
             LOGGER.warning(
-                "No se detectó lenguaje soportado en %s. Se omite.",
+                "No se detectaron lenguajes soportados en %s. Se omite.",
                 ruta_repo.name,
             )
-            return json.dumps({"runs": []})
-        
-        LOGGER.info(f"Lenguaje detectado en {ruta_repo.name}: {lenguaje}")
+            return []
 
-        # Crear base de datos de CodeQL con lenguaje explícito
-        db_path = self._crear_base_datos_codeql(ruta_repo, lenguaje)
+        LOGGER.info("Lenguajes detectados en %s: %s", ruta_repo.name, ", ".join(lenguajes))
 
-        try:
-            # Analizar la base de datos
-            sarif_output = self._analizar_base_datos_codeql(db_path, lenguaje, ruta_repo.name)
-            LOGGER.info(f"SARIF output length: {len(sarif_output)} bytes")
-            if len(sarif_output) < 200:
-                LOGGER.warning(f"SARIF output muy pequeño (probablemente vacío): {sarif_output[:100]}")
-            return sarif_output
-        finally:
-            # Limpiar base de datos temporal
-            if db_path.exists():
-                shutil.rmtree(db_path, ignore_errors=True)
+        sarif_outputs: list[tuple[str, str]] = []
+        for lenguaje in lenguajes:
+            db_path = self._crear_base_datos_codeql(ruta_repo, lenguaje)
+            try:
+                sarif_output = self._analizar_base_datos_codeql(db_path, lenguaje, ruta_repo.name)
+                LOGGER.info("SARIF %s length: %s bytes", lenguaje, len(sarif_output))
+                if len(sarif_output) < 200:
+                    LOGGER.warning(
+                        "SARIF %s muy pequeño (probablemente vacío): %s",
+                        lenguaje,
+                        sarif_output[:100],
+                    )
+                sarif_outputs.append((lenguaje, sarif_output))
+            finally:
+                if db_path.exists():
+                    shutil.rmtree(db_path, ignore_errors=True)
+
+        return sarif_outputs
 
     def parse_sarif(self, sarif_data: str) -> dict:
         """Convierte SARIF a un formato JSON normalizado."""
@@ -186,6 +189,72 @@ class CodeQLAnalyzer:
         LOGGER.info("Analisis CodeQL guardado en %s", ruta_salida.relative_to(self.project_root))
         return ruta_salida
 
+    def merge_analyses(self, analyses: list[tuple[str, dict[str, Any]]]) -> dict[str, Any]:
+        """Fusiona análisis de múltiples lenguajes en un único JSON normalizado."""
+        merged = {
+            "total_issues": 0,
+            "issues_by_severity": {"error": 0, "warning": 0, "note": 0},
+            "issues": [],
+            "sarif_metadata": {
+                "version": "2.1.0",
+                "schema_uri": "",
+                "tool": {"name": "codeql", "version": "unknown", "information_uri": ""},
+                "languages": [],
+            },
+        }
+
+        seen: set[tuple[str, str, str, str, int]] = set()
+        languages: list[str] = []
+
+        for lenguaje, analysis in analyses:
+            if lenguaje not in languages:
+                languages.append(lenguaje)
+
+            meta = analysis.get("sarif_metadata", {}) if isinstance(analysis, dict) else {}
+            tool = meta.get("tool", {}) if isinstance(meta, dict) else {}
+            if not merged["sarif_metadata"]["schema_uri"]:
+                merged["sarif_metadata"]["schema_uri"] = meta.get("schema_uri", "")
+            if meta.get("version"):
+                merged["sarif_metadata"]["version"] = meta.get("version")
+            if isinstance(tool, dict):
+                merged["sarif_metadata"]["tool"] = {
+                    "name": tool.get("name", "codeql"),
+                    "version": tool.get("version", "unknown"),
+                    "information_uri": tool.get("information_uri", ""),
+                }
+
+            for issue in analysis.get("issues", []):
+                if not isinstance(issue, dict):
+                    continue
+                region = issue.get("region") or {}
+                line = 0
+                if isinstance(region, dict):
+                    try:
+                        line = int(region.get("startLine") or 0)
+                    except (TypeError, ValueError):
+                        line = 0
+
+                key = (
+                    str(issue.get("rule_id") or "unknown"),
+                    str(issue.get("file") or "unknown"),
+                    str(issue.get("message") or ""),
+                    str(issue.get("level") or "warning"),
+                    line,
+                )
+                if key in seen:
+                    continue
+                seen.add(key)
+                merged["issues"].append(issue)
+
+                severity = str(issue.get("level") or "warning")
+                if severity not in merged["issues_by_severity"]:
+                    merged["issues_by_severity"][severity] = 0
+                merged["issues_by_severity"][severity] += 1
+
+        merged["total_issues"] = len(merged["issues"])
+        merged["sarif_metadata"]["languages"] = languages
+        return merged
+
     def run(self):
         """Orquesta el descubrimiento y análisis con CodeQL."""
         repositorios = self.discover_repositories()
@@ -237,8 +306,24 @@ class CodeQLAnalyzer:
                 continue
 
             try:
-                sarif_data = self.run_codeql(repo_path)
-                analysis = self.parse_sarif(sarif_data)
+                sarif_results = self.run_codeql(repo_path)
+                analyses: list[tuple[str, dict[str, Any]]] = []
+                for lenguaje, sarif_data in sarif_results:
+                    analyses.append((lenguaje, self.parse_sarif(sarif_data)))
+                if not analyses:
+                    analysis = {
+                        "total_issues": 0,
+                        "issues_by_severity": {"error": 0, "warning": 0, "note": 0},
+                        "issues": [],
+                        "sarif_metadata": {
+                            "version": "2.1.0",
+                            "schema_uri": "",
+                            "tool": {"name": "codeql", "version": "unknown", "information_uri": ""},
+                            "languages": [],
+                        },
+                    }
+                else:
+                    analysis = self.merge_analyses(analyses)
                 self.save_analysis(ruta_repo.name, analysis)
                 repositorios_analizados += 1
                 archivos_generados += 1
@@ -316,7 +401,7 @@ class CodeQLAnalyzer:
         
         # Verificar disponibilidad de query packs
         LOGGER.info("Verificando query packs...")
-        for lenguaje in ["python", "javascript", "java"]:
+        for lenguaje in ["python", "javascript", "java", "actions"]:
             pack_availble = self._verificar_query_pack(lenguaje)
             if pack_availble:
                 LOGGER.info("✓ Query pack codeql/%s-queries disponible", lenguaje)
@@ -372,13 +457,8 @@ class CodeQLAnalyzer:
             LOGGER.warning("⚠ Error descargando query pack para %s: %s", lenguaje, e)
             return False
 
-    def _detectar_lenguaje_simple(self, ruta_repo: Path) -> str | None:
-        """Detecta el lenguaje más probable del repositorio por extensiones.
-        
-        Estrategia simple:
-        - Busca archivos por extensión común
-        - Retorna el lenguaje detectado o None si no encuentra nada
-        """
+    def _detectar_lenguajes(self, ruta_repo: Path) -> list[str]:
+        """Detecta lenguajes presentes en el repositorio, incluyendo GitHub Actions."""
         extensiones = {
             ".py": "python",
             ".js": "javascript",
@@ -391,23 +471,30 @@ class CodeQLAnalyzer:
             ".cs": "csharp",
             ".go": "go",
         }
-        
-        conteos = {}
+
+        conteos: dict[str, int] = {}
         for archivo in ruta_repo.rglob("*"):
             if archivo.is_file() and archivo.suffix.lower() in extensiones:
                 lenguaje = extensiones[archivo.suffix.lower()]
                 conteos[lenguaje] = conteos.get(lenguaje, 0) + 1
-        
-        if not conteos:
-            return None
-        
-        # Retorna el lenguaje más frecuente
-        return max(conteos, key=conteos.get)
+
+        lenguajes = sorted(conteos.keys(), key=lambda lang: conteos[lang], reverse=True)
+
+        workflow_dir = ruta_repo / ".github" / "workflows"
+        has_workflows = False
+        if workflow_dir.exists():
+            has_workflows = any(workflow_dir.rglob("*.yml")) or any(workflow_dir.rglob("*.yaml"))
+
+        has_action_metadata = any(ruta_repo.rglob("action.yml")) or any(ruta_repo.rglob("action.yaml"))
+        if (has_workflows or has_action_metadata) and "actions" not in lenguajes:
+            lenguajes.append("actions")
+
+        return lenguajes
 
     def _crear_base_datos_codeql(self, ruta_repo: Path, lenguaje: str) -> Path:
         """Crea una base de datos de CodeQL para el repositorio.
         
-        Usa el lenguaje detectado explícitamente por _detectar_lenguaje_simple.
+        Usa el lenguaje detectado explícitamente por _detectar_lenguajes.
         Si autobuild falla para JavaScript, intenta con --skip-autobuild como fallback.
         """
         if self.temp_dir is None:
@@ -416,7 +503,7 @@ class CodeQLAnalyzer:
             self.temp_dir.mkdir(parents=True, exist_ok=True)
             LOGGER.info(f"Directorio temporal CodeQL: {self.temp_dir}")
 
-        db_path = self.temp_dir / f"{ruta_repo.name}_db"
+        db_path = self.temp_dir / f"{ruta_repo.name}_{lenguaje}_db"
 
         codeql_path = self.codeql_path or self._resolver_codeql()
         # Con --language explícito (detección manual por extensiones)
@@ -444,7 +531,7 @@ class CodeQLAnalyzer:
         if resultado.returncode != 0 and lenguaje == "javascript":
             LOGGER.warning("Autobuild falló para %s. Intentando con --skip-autobuild...", ruta_repo.name)
             
-            db_path_retry = self.temp_dir / f"{ruta_repo.name}_db_noautobuild"
+            db_path_retry = self.temp_dir / f"{ruta_repo.name}_{lenguaje}_db_noautobuild"
             comando_retry = [
                 codeql_path,
                 "database",
@@ -523,7 +610,7 @@ class CodeQLAnalyzer:
         # Guardar SARIF directamente en el directorio de resultados (no en temp)
         # Esto evita problemas de sincronización y facilita debugging
         self.output_path.mkdir(parents=True, exist_ok=True)
-        sarif_output = self.output_path / f"{repo_name}_temp.sarif"
+        sarif_output = self.output_path / f"{repo_name}_{lenguaje}_temp.sarif"
 
         comando = [
             codeql_path,

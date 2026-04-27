@@ -39,6 +39,67 @@ def _get_desired_repos(repos_file):
     
     return [repo.get("path") for repo in data.get("repositories", [])]
 
+
+def _is_submodule_registered(repo_root, submodule_path):
+    """Return True when submodule path is registered in git index (mode 160000)."""
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", "--stage", "--", submodule_path],
+            check=False,
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        print("Error: 'git' command not found. Is Git installed and in your PATH?")
+        sys.exit(1)
+
+    if result.returncode != 0:
+        return False
+
+    for line in result.stdout.splitlines():
+        parts = line.split()
+        if parts and parts[0] == "160000":
+            return True
+    return False
+
+
+def _is_path_in_gitmodules(gitmodules_path, submodule_path):
+    if not gitmodules_path.exists():
+        return False
+    with open(gitmodules_path, 'r') as gm_file:
+        return submodule_path in gm_file.read()
+
+
+def _remove_submodule_section_from_gitmodules(repo_root, submodule_path):
+    """Remove submodule section from .gitmodules directly, tolerating missing sections."""
+    try:
+        result = subprocess.run(
+            [
+                "git",
+                "config",
+                "--file",
+                ".gitmodules",
+                "--remove-section",
+                f"submodule.{submodule_path}",
+            ],
+            check=False,
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        print("Error: 'git' command not found. Is Git installed and in your PATH?")
+        sys.exit(1)
+
+    # exit code 5 means section/key not found; that's acceptable for cleanup.
+    if result.returncode in {0, 5}:
+        return True
+
+    stderr = (result.stderr or "").strip() or "unknown error"
+    print(f"Failed to remove section submodule.{submodule_path} from .gitmodules: {stderr}")
+    return False
+
 def remove_submodules(repo_root, paths_to_keep):
     """Remove submodules that are NOT in paths_to_keep"""
     gitmodules_path = repo_root / ".gitmodules"
@@ -47,35 +108,50 @@ def remove_submodules(repo_root, paths_to_keep):
     for submodule_path in current_submodules:
         if submodule_path not in paths_to_keep:
             print(f"Removing submodule: {submodule_path}")
+            cleanup_ok = True
             
             # Remove from .git/config
-            _run_git_command(
+            if not _run_git_command(
                 ["git", "config", "--file", ".git/config", "--remove-section", f"submodule.{submodule_path}"],
                 repo_root,
                 f"Failed to remove {submodule_path} from config"
-            )
+            ):
+                cleanup_ok = False
             
             # Deinit the submodule
-            _run_git_command(
+            if not _run_git_command(
                 ["git", "submodule", "deinit", "-f", submodule_path],
                 repo_root,
                 f"Failed to deinit {submodule_path}"
-            )
+            ):
+                cleanup_ok = False
             
             # Remove from .gitmodules
-            _run_git_command(
+            if not _remove_submodule_section_from_gitmodules(repo_root, submodule_path):
+                cleanup_ok = False
+
+            # Remove from index (if present)
+            if not _run_git_command(
                 ["git", "rm", "--cached", submodule_path],
                 repo_root,
                 f"Failed to remove {submodule_path} from index"
-            )
+            ):
+                cleanup_ok = False
             
             # Remove the directory
             submodule_dir = repo_root / submodule_path
             if submodule_dir.exists():
                 import shutil
-                shutil.rmtree(submodule_dir)
-            
-            print(f"✓ Removed {submodule_path}")
+                try:
+                    shutil.rmtree(submodule_dir)
+                except Exception as exc:
+                    print(f"Failed to remove directory {submodule_dir}: {exc}")
+                    cleanup_ok = False
+
+            if cleanup_ok:
+                print(f"Removed {submodule_path}")
+            else:
+                print(f"Cleanup incomplete for {submodule_path}; continuing sync.")
 
 def add_submodules(repo_root, repos_data):
     """
@@ -92,13 +168,18 @@ def add_submodules(repo_root, repos_data):
             print(f"Skipping invalid repository entry: {repo}")
             continue
 
-        # Check if the submodule is already added
-        already_added = False
-        if gitmodules_path.exists():
-            with open(gitmodules_path, 'r') as gm_file:
-                if path in gm_file.read():
-                    print(f"Submodule '{path}' already exists. Skipping add.")
-                    already_added = True
+        # A path in .gitmodules is not enough; it must also exist in git index.
+        in_gitmodules = _is_path_in_gitmodules(gitmodules_path, path)
+        registered = _is_submodule_registered(repo_root, path)
+
+        already_added = registered
+        if already_added:
+            print(f"Submodule '{path}' already registered. Skipping add.")
+        elif in_gitmodules:
+            print(
+                f"Submodule '{path}' appears in .gitmodules but is not registered in index. "
+                "Re-adding with --force."
+            )
 
         if not already_added:
             print(f"Adding submodule: {url} to {path}")
@@ -141,6 +222,20 @@ def sync_submodules():
     
     # Then: add submodules from repos.json
     add_submodules(repo_root, repos_data)
+
+    # Keep local metadata aligned with current .gitmodules state
+    _run_git_command(
+        ["git", "add", ".gitmodules"],
+        repo_root,
+        "Failed to stage .gitmodules updates"
+    )
+
+    print("\nSyncing submodule metadata...")
+    _run_git_command(
+        ["git", "submodule", "sync", "--recursive"],
+        repo_root,
+        "Failed to sync submodules"
+    )
     
     # Finally: initialize and update all submodules
     print("\nInitializing submodule directories...")

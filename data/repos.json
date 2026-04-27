@@ -1,103 +1,28 @@
 {
     "repositories": [
         {
-            "url": "https://github.com/pytest-dev/pytest.git",
-            "path": "data/repos/pytest",
+            "url": "https://github.com/FlowiseAI/Flowise.git",
+            "path": "data/repos/Flowise",
             "ref": null
         },
         {
-            "url": "https://github.com/pytest-dev/pytest-asyncio.git",
-            "path": "data/repos/pytest-asyncio",
+            "url": "https://github.com/FlowiseAI/FlowiseChatEmbed.git",
+            "path": "data/repos/FlowiseChatEmbed",
             "ref": null
         },
         {
-            "url": "https://github.com/pytest-dev/pytest-xdist.git",
-            "path": "data/repos/pytest-xdist",
+            "url": "https://github.com/FlowiseAI/FlowiseDocs.git",
+            "path": "data/repos/FlowiseDocs",
             "ref": null
         },
         {
-            "url": "https://github.com/pytest-dev/pytest-mock.git",
-            "path": "data/repos/pytest-mock",
+            "url": "https://github.com/FlowiseAI/FlowiseEmbedReact.git",
+            "path": "data/repos/FlowiseEmbedReact",
             "ref": null
         },
         {
-            "url": "https://github.com/pytest-dev/pytest-html.git",
-            "path": "data/repos/pytest-html",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-bdd.git",
-            "path": "data/repos/pytest-bdd",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-randomly.git",
-            "path": "data/repos/pytest-randomly",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-order.git",
-            "path": "data/repos/pytest-order",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-random-order.git",
-            "path": "data/repos/pytest-random-order",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-env.git",
-            "path": "data/repos/pytest-env",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-print.git",
-            "path": "data/repos/pytest-print",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-forked.git",
-            "path": "data/repos/pytest-forked",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-qt.git",
-            "path": "data/repos/pytest-qt",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-rerunfailures.git",
-            "path": "data/repos/pytest-rerunfailures",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-django.git",
-            "path": "data/repos/pytest-django",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-flask.git",
-            "path": "data/repos/pytest-flask",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-factoryboy.git",
-            "path": "data/repos/pytest-factoryboy",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pytest-localserver.git",
-            "path": "data/repos/pytest-localserver",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/pluggy.git",
-            "path": "data/repos/pluggy",
-            "ref": null
-        },
-        {
-            "url": "https://github.com/pytest-dev/iniconfig.git",
-            "path": "data/repos/iniconfig",
+            "url": "https://github.com/FlowiseAI/FlowisePy.git",
+            "path": "data/repos/FlowisePy",
             "ref": null
         }
     ]

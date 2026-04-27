@@ -1,69 +1,15 @@
-[submodule "data/repos/werkzeug"]
-	path = data/repos/werkzeug
-	url = https://github.com/pallets/werkzeug.git
-[submodule "data/repos/click"]
-	path = data/repos/click
-	url = https://github.com/pallets/click.git
-[submodule "data/repos/flask"]
-	path = data/repos/flask
-	url = https://github.com/pallets/flask.git
-[submodule "data/repos/pytest"]
-	path = data/repos/pytest
-	url = https://github.com/pytest-dev/pytest.git
-[submodule "data/repos/pytest-asyncio"]
-	path = data/repos/pytest-asyncio
-	url = https://github.com/pytest-dev/pytest-asyncio.git
-[submodule "data/repos/pytest-xdist"]
-	path = data/repos/pytest-xdist
-	url = https://github.com/pytest-dev/pytest-xdist.git
-[submodule "data/repos/pytest-mock"]
-	path = data/repos/pytest-mock
-	url = https://github.com/pytest-dev/pytest-mock.git
-[submodule "data/repos/pytest-html"]
-	path = data/repos/pytest-html
-	url = https://github.com/pytest-dev/pytest-html.git
-[submodule "data/repos/pytest-bdd"]
-	path = data/repos/pytest-bdd
-	url = https://github.com/pytest-dev/pytest-bdd.git
-[submodule "data/repos/pytest-randomly"]
-	path = data/repos/pytest-randomly
-	url = https://github.com/pytest-dev/pytest-randomly.git
-[submodule "data/repos/pytest-order"]
-	path = data/repos/pytest-order
-	url = https://github.com/pytest-dev/pytest-order.git
-[submodule "data/repos/pytest-random-order"]
-	path = data/repos/pytest-random-order
-	url = https://github.com/pytest-dev/pytest-random-order.git
-[submodule "data/repos/pytest-env"]
-	path = data/repos/pytest-env
-	url = https://github.com/pytest-dev/pytest-env.git
-[submodule "data/repos/pytest-print"]
-	path = data/repos/pytest-print
-	url = https://github.com/pytest-dev/pytest-print.git
-[submodule "data/repos/pytest-forked"]
-	path = data/repos/pytest-forked
-	url = https://github.com/pytest-dev/pytest-forked.git
-[submodule "data/repos/pytest-qt"]
-	path = data/repos/pytest-qt
-	url = https://github.com/pytest-dev/pytest-qt.git
-[submodule "data/repos/pytest-rerunfailures"]
-	path = data/repos/pytest-rerunfailures
-	url = https://github.com/pytest-dev/pytest-rerunfailures.git
-[submodule "data/repos/pytest-django"]
-	path = data/repos/pytest-django
-	url = https://github.com/pytest-dev/pytest-django.git
-[submodule "data/repos/pytest-flask"]
-	path = data/repos/pytest-flask
-	url = https://github.com/pytest-dev/pytest-flask.git
-[submodule "data/repos/pytest-factoryboy"]
-	path = data/repos/pytest-factoryboy
-	url = https://github.com/pytest-dev/pytest-factoryboy.git
-[submodule "data/repos/pytest-localserver"]
-	path = data/repos/pytest-localserver
-	url = https://github.com/pytest-dev/pytest-localserver.git
-[submodule "data/repos/pluggy"]
-	path = data/repos/pluggy
-	url = https://github.com/pytest-dev/pluggy.git
-[submodule "data/repos/iniconfig"]
-	path = data/repos/iniconfig
-	url = https://github.com/pytest-dev/iniconfig.git
+[submodule "data/repos/Flowise"]
+	path = data/repos/Flowise
+	url = https://github.com/FlowiseAI/Flowise.git
+[submodule "data/repos/FlowiseChatEmbed"]
+	path = data/repos/FlowiseChatEmbed
+	url = https://github.com/FlowiseAI/FlowiseChatEmbed.git
+[submodule "data/repos/FlowiseDocs"]
+	path = data/repos/FlowiseDocs
+	url = https://github.com/FlowiseAI/FlowiseDocs.git
+[submodule "data/repos/FlowiseEmbedReact"]
+	path = data/repos/FlowiseEmbedReact
+	url = https://github.com/FlowiseAI/FlowiseEmbedReact.git
+[submodule "data/repos/FlowisePy"]
+	path = data/repos/FlowisePy
+	url = https://github.com/FlowiseAI/FlowisePy.git

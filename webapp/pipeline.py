@@ -107,6 +107,11 @@ class PipelineManager:
                 self._run_command(self._command("scripts/generate_codeql.py"), "Ejecutando CodeQL")
             if action in {"grype", "all"}:
                 self._run_command(self._command("scripts/generate_grype.py"), "Ejecutando Grype")
+            if action in {"workflows", "all"}:
+                self._run_command(
+                    self._command("scripts/generate_workflows.py"),
+                    "Analizando workflows (zizmor)",
+                )
 
             self._set_step("Importando resultados a base de datos")
             run_id = import_results(trigger="pipeline", notes=f"action={action}")

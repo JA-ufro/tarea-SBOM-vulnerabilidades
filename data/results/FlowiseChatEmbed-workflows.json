@@ -1,0 +1,1268 @@
+{
+  "tool": "zizmor",
+  "repo": "FlowiseChatEmbed",
+  "workflows_scanned": 1,
+  "total_findings": 14,
+  "findings": [
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 83,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 82,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 88,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 2796,
+                  "end": 3004
+                }
+              },
+              "feature": "name: Checkout FlowiseChatEmbed\n        uses: actions/checkout@v6\n        with:\n          ref: main\n          fetch-depth: 1\n          path: flowise-embed\n          token: ${{ steps.app-token.outputs.token }}",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 91,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 3
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 90,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 96,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 3014,
+                  "end": 3259
+                }
+              },
+              "feature": "name: Checkout FlowiseEmbedReact\n        uses: actions/checkout@v6\n        with:\n          repository: FlowiseAI/FlowiseEmbedReact\n          fetch-depth: 1\n          path: flowise-embed-react\n          token: ${{ steps.app-token.outputs.token }}",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 230,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 229,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 235,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 8542,
+                  "end": 8750
+                }
+              },
+              "feature": "name: Checkout FlowiseChatEmbed\n        uses: actions/checkout@v6\n        with:\n          ref: main\n          fetch-depth: 1\n          path: flowise-embed\n          token: ${{ steps.app-token.outputs.token }}",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 238,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 237,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 243,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 8760,
+                  "end": 9005
+                }
+              },
+              "feature": "name: Checkout FlowiseEmbedReact\n        uses: actions/checkout@v6\n        with:\n          repository: FlowiseAI/FlowiseEmbedReact\n          fetch-depth: 1\n          path: flowise-embed-react\n          token: ${{ steps.app-token.outputs.token }}",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "use-trusted-publishing",
+      "severity": "informational",
+      "confidence": "High",
+      "message": "prefer trusted publishing for authentication",
+      "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 304,
+      "raw": {
+        "ident": "use-trusted-publishing",
+        "desc": "prefer trusted publishing for authentication",
+        "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+        "determinations": {
+          "confidence": "High",
+          "severity": "Informational",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 10
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 303,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 310,
+                  "column": 32
+                },
+                "offset_span": {
+                  "start": 11168,
+                  "end": 11470
+                }
+              },
+              "feature": "name: Publish flowise-embed\n        id: publish_embed\n        if: needs.dry-run.outputs.skip_embed == 'false'\n        working-directory: flowise-embed\n        run: npm publish --access public --tag \"$TAG\"\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}\n          TAG: ${{ inputs.tag }}",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 10
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 307,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 307,
+                  "column": 11
+                },
+                "offset_span": {
+                  "start": 11327,
+                  "end": 11330
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "this command",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 10
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Regex": "npm\\s+publish\\s+\\-\\-access\\s+public\\s+\\-\\-tag\\s+\"\\$TAG\""
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 307,
+                  "column": 13
+                },
+                "end_point": {
+                  "row": 307,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 11332,
+                  "end": 11372
+                }
+              },
+              "feature": "npm publish --access public --tag \"$TAG\"",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "use-trusted-publishing",
+      "severity": "informational",
+      "confidence": "High",
+      "message": "prefer trusted publishing for authentication",
+      "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 386,
+      "raw": {
+        "ident": "use-trusted-publishing",
+        "desc": "prefer trusted publishing for authentication",
+        "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+        "determinations": {
+          "confidence": "High",
+          "severity": "Informational",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 17
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 385,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 391,
+                  "column": 32
+                },
+                "offset_span": {
+                  "start": 14501,
+                  "end": 14759
+                }
+              },
+              "feature": "name: Publish flowise-embed-react\n        id: publish_react\n        working-directory: flowise-embed-react\n        run: npm publish --access public --tag \"$TAG\"\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}\n          TAG: ${{ inputs.tag }}",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 17
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 388,
+                  "column": 8
+                },
+                "end_point": {
+                  "row": 388,
+                  "column": 11
+                },
+                "offset_span": {
+                  "start": 14616,
+                  "end": 14619
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "this command",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 17
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Regex": "npm\\s+publish\\s+\\-\\-access\\s+public\\s+\\-\\-tag\\s+\"\\$TAG\""
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 388,
+                  "column": 13
+                },
+                "end_point": {
+                  "row": 388,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 14621,
+                  "end": 14661
+                }
+              },
+              "feature": "npm publish --access public --tag \"$TAG\"",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 74,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/create-github-app-token@v2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 73,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 73,
+                  "column": 48
+                },
+                "offset_span": {
+                  "start": 2512,
+                  "end": 2546
+                }
+              },
+              "feature": "actions/create-github-app-token@v2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 84,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 83,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 83,
+                  "column": 33
+                },
+                "offset_span": {
+                  "start": 2842,
+                  "end": 2861
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 92,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 3
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 91,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 91,
+                  "column": 33
+                },
+                "offset_span": {
+                  "start": 3061,
+                  "end": 3080
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 100,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 4
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/setup-node@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 99,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 99,
+                  "column": 35
+                },
+                "offset_span": {
+                  "start": 3303,
+                  "end": 3324
+                }
+              },
+              "feature": "actions/setup-node@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 221,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/create-github-app-token@v2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 220,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 220,
+                  "column": 48
+                },
+                "offset_span": {
+                  "start": 8258,
+                  "end": 8292
+                }
+              },
+              "feature": "actions/create-github-app-token@v2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 231,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 230,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 230,
+                  "column": 33
+                },
+                "offset_span": {
+                  "start": 8588,
+                  "end": 8607
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 239,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 238,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 238,
+                  "column": 33
+                },
+                "offset_span": {
+                  "start": 8807,
+                  "end": 8826
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml",
+      "start_line": 247,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/FlowiseChatEmbed",
+                  "given_path": "/app/data/repos/FlowiseChatEmbed/.github/workflows/publish.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 3
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/setup-node@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 246,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 246,
+                  "column": 35
+                },
+                "offset_span": {
+                  "start": 9049,
+                  "end": 9070
+                }
+              },
+              "feature": "actions/setup-node@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    }
+  ]
+}

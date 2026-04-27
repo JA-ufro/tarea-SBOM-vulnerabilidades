@@ -10,6 +10,9 @@ RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | 
 # Install Grype (Software Vulnerability Scanner)
 RUN curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
 
+# Install zizmor for GitHub Actions workflow security analysis
+RUN pip install --no-cache-dir zizmor
+
 # Install Node.js (required for CodeQL JavaScript analysis and autobuild)
 # Remove problematic yarn repository first to avoid GPG key errors
 RUN rm -f /etc/apt/sources.list.d/yarn.list && \
@@ -34,9 +37,10 @@ RUN codeql pack download codeql/python-queries \
     && codeql pack download codeql/java-queries \
     || echo "Note: Some query packs may not be available in offline mode. They will be downloaded on first use."
 
-# Verify CodeQL, Grype, Node.js, and npm installation
+# Verify CodeQL, Grype, zizmor, Node.js, and npm installation
 RUN echo "CodeQL version:" && codeql version \
     && echo "Grype version:" && grype version \
+    && echo "zizmor version:" && zizmor --version \
     && echo "Node.js version:" && node --version \
     && echo "npm version:" && npm --version
 

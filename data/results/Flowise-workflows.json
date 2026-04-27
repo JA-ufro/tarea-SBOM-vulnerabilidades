@@ -1,0 +1,4448 @@
+{
+  "tool": "zizmor",
+  "repo": "Flowise",
+  "workflows_scanned": 6,
+  "total_findings": 44,
+  "findings": [
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 29,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 28,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 29,
+                  "column": 43
+                },
+                "offset_span": {
+                  "start": 886,
+                  "end": 944
+                }
+              },
+              "feature": "name: Checkout\n              uses: actions/checkout@v6.0.2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "excessive-permissions",
+      "severity": "medium",
+      "confidence": "Medium",
+      "message": "overly broad permissions",
+      "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 20,
+      "raw": {
+        "ident": "excessive-permissions",
+        "desc": "overly broad permissions",
+        "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+        "determinations": {
+          "confidence": "Medium",
+          "severity": "Medium",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "this job",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 19,
+                  "column": 4
+                },
+                "end_point": {
+                  "row": 72,
+                  "column": 0
+                },
+                "offset_span": {
+                  "start": 520,
+                  "end": 2593
+                }
+              },
+              "feature": "    docker:\n        runs-on: ubuntu-latest\n        steps:\n            - name: Set default values\n              id: defaults\n              run: |\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT\n\n            - name: Checkout\n              uses: actions/checkout@v6.0.2\n\n            - name: Set up QEMU\n              uses: docker/setup-qemu-action@v4.0.0\n\n            - name: Set up Docker Buildx\n              uses: docker/setup-buildx-action@v4.0.0\n\n            - name: Login to Docker Hub\n              uses: docker/login-action@v4\n              with:\n                  username: ${{ secrets.DOCKERHUB_USERNAME }}\n                  password: ${{ secrets.DOCKERHUB_TOKEN }}\n\n            # -------------------------\n            # Build and push main image\n            # -------------------------\n            - name: Build and push main image\n              uses: docker/build-push-action@v6.19.2\n              with:\n                  context: .\n                  file: ./docker/Dockerfile\n                  build-args: |\n                      NODE_VERSION=${{ steps.defaults.outputs.node_version }}\n                  platforms: linux/amd64,linux/arm64\n                  push: true\n                  tags: |\n                      flowiseai/flowise:${{ steps.defaults.outputs.tag_version }}\n\n            # -------------------------\n            # Build and push worker image\n            # -------------------------\n            - name: Build and push worker image\n              uses: docker/build-push-action@v6.19.2\n              with:\n                  context: .\n                  file: docker/worker/Dockerfile\n                  build-args: |\n                      NODE_VERSION=${{ steps.defaults.outputs.node_version }}\n                  platforms: linux/amd64,linux/arm64\n                  push: true\n                  tags: |\n                      flowiseai/flowise-worker:${{ steps.defaults.outputs.tag_version }}\n",
+              "comments": [
+                "# -------------------------",
+                "# Build and push main image",
+                "# -------------------------",
+                "# -------------------------",
+                "# Build and push worker image",
+                "# -------------------------"
+              ]
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "default permissions used due to no permissions: block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 19,
+                  "column": 4
+                },
+                "end_point": {
+                  "row": 72,
+                  "column": 0
+                },
+                "offset_span": {
+                  "start": 520,
+                  "end": 2593
+                }
+              },
+              "feature": "    docker:\n        runs-on: ubuntu-latest\n        steps:\n            - name: Set default values\n              id: defaults\n              run: |\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT\n\n            - name: Checkout\n              uses: actions/checkout@v6.0.2\n\n            - name: Set up QEMU\n              uses: docker/setup-qemu-action@v4.0.0\n\n            - name: Set up Docker Buildx\n              uses: docker/setup-buildx-action@v4.0.0\n\n            - name: Login to Docker Hub\n              uses: docker/login-action@v4\n              with:\n                  username: ${{ secrets.DOCKERHUB_USERNAME }}\n                  password: ${{ secrets.DOCKERHUB_TOKEN }}\n\n            # -------------------------\n            # Build and push main image\n            # -------------------------\n            - name: Build and push main image\n              uses: docker/build-push-action@v6.19.2\n              with:\n                  context: .\n                  file: ./docker/Dockerfile\n                  build-args: |\n                      NODE_VERSION=${{ steps.defaults.outputs.node_version }}\n                  platforms: linux/amd64,linux/arm64\n                  push: true\n                  tags: |\n                      flowiseai/flowise:${{ steps.defaults.outputs.tag_version }}\n\n            # -------------------------\n            # Build and push worker image\n            # -------------------------\n            - name: Build and push worker image\n              uses: docker/build-push-action@v6.19.2\n              with:\n                  context: .\n                  file: docker/worker/Dockerfile\n                  build-args: |\n                      NODE_VERSION=${{ steps.defaults.outputs.node_version }}\n                  platforms: linux/amd64,linux/arm64\n                  push: true\n                  tags: |\n                      flowiseai/flowise-worker:${{ steps.defaults.outputs.tag_version }}\n",
+              "comments": [
+                "# -------------------------",
+                "# Build and push main image",
+                "# -------------------------",
+                "# -------------------------",
+                "# Build and push worker image",
+                "# -------------------------"
+              ]
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "high",
+      "confidence": "High",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 23,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 22,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 26,
+                  "column": 105
+                },
+                "offset_span": {
+                  "start": 588,
+                  "end": 870
+                }
+              },
+              "feature": "name: Set default values\n              id: defaults\n              run: |\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 20,
+                  "fragment": {
+                    "Raw": "github.event.inputs.node_version"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 25,
+                  "column": 41
+                },
+                "end_point": {
+                  "row": 25,
+                  "column": 73
+                },
+                "offset_span": {
+                  "start": 702,
+                  "end": 734
+                }
+              },
+              "feature": "|\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 24,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 24,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 654,
+                  "end": 657
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "high",
+      "confidence": "High",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 23,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 22,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 26,
+                  "column": 105
+                },
+                "offset_span": {
+                  "start": 588,
+                  "end": 870
+                }
+              },
+              "feature": "name: Set default values\n              id: defaults\n              run: |\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 105,
+                  "fragment": {
+                    "Raw": "github.event.inputs.tag_version"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 26,
+                  "column": 40
+                },
+                "end_point": {
+                  "row": 26,
+                  "column": 71
+                },
+                "offset_span": {
+                  "start": 805,
+                  "end": 836
+                }
+              },
+              "feature": "|\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 24,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 24,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 654,
+                  "end": 657
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 30,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6.0.2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 29,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 29,
+                  "column": 43
+                },
+                "offset_span": {
+                  "start": 921,
+                  "end": 944
+                }
+              },
+              "feature": "actions/checkout@v6.0.2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 33,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/setup-qemu-action@v4.0.0"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 32,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 32,
+                  "column": 51
+                },
+                "offset_span": {
+                  "start": 998,
+                  "end": 1029
+                }
+              },
+              "feature": "docker/setup-qemu-action@v4.0.0",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 36,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 3
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/setup-buildx-action@v4.0.0"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 35,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 35,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 1092,
+                  "end": 1125
+                }
+              },
+              "feature": "docker/setup-buildx-action@v4.0.0",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 39,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 4
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/login-action@v4"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 38,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 38,
+                  "column": 42
+                },
+                "offset_span": {
+                  "start": 1187,
+                  "end": 1209
+                }
+              },
+              "feature": "docker/login-action@v4",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 48,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 5
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/build-push-action@v6.19.2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 47,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 47,
+                  "column": 52
+                },
+                "offset_span": {
+                  "start": 1538,
+                  "end": 1570
+                }
+              },
+              "feature": "docker/build-push-action@v6.19.2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml",
+      "start_line": 63,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-dockerhub.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 6
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/build-push-action@v6.19.2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 62,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 62,
+                  "column": 52
+                },
+                "offset_span": {
+                  "start": 2155,
+                  "end": 2187
+                }
+              },
+              "feature": "docker/build-push-action@v6.19.2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 42,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 41,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 42,
+                  "column": 43
+                },
+                "offset_span": {
+                  "start": 1303,
+                  "end": 1361
+                }
+              },
+              "feature": "name: Checkout\n              uses: actions/checkout@v6.0.2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "high",
+      "confidence": "High",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 36,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 35,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 39,
+                  "column": 105
+                },
+                "offset_span": {
+                  "start": 1005,
+                  "end": 1287
+                }
+              },
+              "feature": "name: Set default values\n              id: defaults\n              run: |\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 20,
+                  "fragment": {
+                    "Raw": "github.event.inputs.node_version"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 38,
+                  "column": 41
+                },
+                "end_point": {
+                  "row": 38,
+                  "column": 73
+                },
+                "offset_span": {
+                  "start": 1119,
+                  "end": 1151
+                }
+              },
+              "feature": "|\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 37,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 37,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 1071,
+                  "end": 1074
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "high",
+      "confidence": "High",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 36,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 35,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 39,
+                  "column": 105
+                },
+                "offset_span": {
+                  "start": 1005,
+                  "end": 1287
+                }
+              },
+              "feature": "name: Set default values\n              id: defaults\n              run: |\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 105,
+                  "fragment": {
+                    "Raw": "github.event.inputs.tag_version"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 39,
+                  "column": 40
+                },
+                "end_point": {
+                  "row": 39,
+                  "column": 71
+                },
+                "offset_span": {
+                  "start": 1222,
+                  "end": 1253
+                }
+              },
+              "feature": "|\n                  echo \"node_version=${{ github.event.inputs.node_version || '20' }}\" >> $GITHUB_OUTPUT\n                  echo \"tag_version=${{ github.event.inputs.tag_version || 'latest' }}\" >> $GITHUB_OUTPUT",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 37,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 37,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 1071,
+                  "end": 1074
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 43,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6.0.2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 42,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 42,
+                  "column": 43
+                },
+                "offset_span": {
+                  "start": 1338,
+                  "end": 1361
+                }
+              },
+              "feature": "actions/checkout@v6.0.2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 46,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/setup-qemu-action@v4.0.0"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 45,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 45,
+                  "column": 51
+                },
+                "offset_span": {
+                  "start": 1415,
+                  "end": 1446
+                }
+              },
+              "feature": "docker/setup-qemu-action@v4.0.0",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 49,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 3
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/setup-buildx-action@v4.0.0"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 48,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 48,
+                  "column": 53
+                },
+                "offset_span": {
+                  "start": 1509,
+                  "end": 1542
+                }
+              },
+              "feature": "docker/setup-buildx-action@v4.0.0",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 53,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 4
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "aws-actions/configure-aws-credentials@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 52,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 52,
+                  "column": 60
+                },
+                "offset_span": {
+                  "start": 1664,
+                  "end": 1704
+                }
+              },
+              "feature": "aws-actions/configure-aws-credentials@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 69,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 6
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "aws-actions/amazon-ecr-login@v2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 68,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 68,
+                  "column": 51
+                },
+                "offset_span": {
+                  "start": 2441,
+                  "end": 2472
+                }
+              },
+              "feature": "aws-actions/amazon-ecr-login@v2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml",
+      "start_line": 75,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/docker-image-ecr.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "docker"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 7
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "docker/build-push-action@v6.19.2"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 74,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 74,
+                  "column": 52
+                },
+                "offset_span": {
+                  "start": 2660,
+                  "end": 2692
+                }
+              },
+              "feature": "docker/build-push-action@v6.19.2",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/main.yml",
+      "start_line": 22,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/main.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 21,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 21,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 435,
+                  "end": 460
+                }
+              },
+              "feature": "uses: actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/main.yml",
+      "start_line": 22,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/main.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 21,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 21,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 441,
+                  "end": 460
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/main.yml",
+      "start_line": 23,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/main.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "pnpm/action-setup@v4"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 22,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 22,
+                  "column": 40
+                },
+                "offset_span": {
+                  "start": 481,
+                  "end": 501
+                }
+              },
+              "feature": "pnpm/action-setup@v4",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/main.yml",
+      "start_line": 27,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/main.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/setup-node@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 26,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 26,
+                  "column": 41
+                },
+                "offset_span": {
+                  "start": 636,
+                  "end": 657
+                }
+              },
+              "feature": "actions/setup-node@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/main.yml",
+      "start_line": 41,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/main.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 8
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "cypress-io/github-action@v7.1.5"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 40,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 40,
+                  "column": 51
+                },
+                "offset_span": {
+                  "start": 1189,
+                  "end": 1220
+                }
+              },
+              "feature": "cypress-io/github-action@v7.1.5",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/main.yml",
+      "start_line": 46,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/main.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 9
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "cypress-io/github-action@v7.1.5"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 45,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 45,
+                  "column": 51
+                },
+                "offset_span": {
+                  "start": 1368,
+                  "end": 1399
+                }
+              },
+              "feature": "cypress-io/github-action@v7.1.5",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml",
+      "start_line": 37,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 36,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 39,
+                  "column": 32
+                },
+                "offset_span": {
+                  "start": 1010,
+                  "end": 1128
+                }
+              },
+              "feature": "name: Checkout repository\n              uses: actions/checkout@v6\n              with:\n                  fetch-depth: 0",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "high",
+      "confidence": "High",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml",
+      "start_line": 42,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 41,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 100,
+                  "column": 20
+                },
+                "offset_span": {
+                  "start": 1144,
+                  "end": 4145
+                }
+              },
+              "feature": "name: Check for proprietary paths\n              id: check-paths\n              run: |\n                  echo \"🔍 Checking for proprietary paths...\"\n                  echo \"Trigger: ${{ github.event_name }}\"\n                  echo \"\"\n\n                  # Get changed files based on event type\n                  if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)\n                  elif [ \"${{ github.event.before }}\" != \"0000000000000000000000000000000000000000\" ]; then\n                    # Push to existing branch - compare with previous commit\n                    # Fall back to default branch comparison if before SHA is unreachable (e.g. force-push, shallow clone)\n                    CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  else\n                    # New branch - compare against default branch\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  fi\n\n                  echo \"Files to check:\"\n                  echo \"$CHANGED_FILES\" | head -50 | sed 's/^/  /'\n                  echo \"\"\n\n                  # Check for proprietary paths\n                  VIOLATIONS=\"\"\n\n                  while IFS= read -r file; do\n                    [ -z \"$file\" ] && continue\n\n                    # Block all extensions/\n                    if echo \"$file\" | grep -qE \"^extensions/\"; then\n                      VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      continue\n                    fi\n\n                    # Block all apps/ except apps/oss-app/\n                    if echo \"$file\" | grep -qE \"^apps/\"; then\n                      if ! echo \"$file\" | grep -qE \"^apps/oss-app/\"; then\n                        VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      fi\n                    fi\n                  done <<< \"$CHANGED_FILES\"\n\n                  if [ -n \"$VIOLATIONS\" ]; then\n                    echo \"has_violations=true\" >> $GITHUB_OUTPUT\n                    echo \"violations<<EOF\" >> $GITHUB_OUTPUT\n                    printf \"%s\" \"$VIOLATIONS\" >> $GITHUB_OUTPUT\n                    echo \"EOF\" >> $GITHUB_OUTPUT\n\n                    echo \"❌ Files in proprietary paths detected!\"\n                    echo \"\"\n                    printf \"%s\" \"$VIOLATIONS\" | sed 's/^/  ❌ /'\n                    echo \"\"\n                    echo \"Proprietary paths:\"\n                    echo \"  - extensions/    (reserved for enterprise extensions)\"\n                    echo \"  - apps/*         (only apps/oss-app/ is allowed)\"\n                  else\n                    echo \"has_violations=false\" >> $GITHUB_OUTPUT\n                    echo \"✅ No proprietary paths detected\"\n                  fi",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 240,
+                  "fragment": {
+                    "Raw": "github.base_ref"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 50,
+                  "column": 68
+                },
+                "end_point": {
+                  "row": 50,
+                  "column": 83
+                },
+                "offset_span": {
+                  "start": 1580,
+                  "end": 1595
+                }
+              },
+              "feature": "|\n                  echo \"🔍 Checking for proprietary paths...\"\n                  echo \"Trigger: ${{ github.event_name }}\"\n                  echo \"\"\n\n                  # Get changed files based on event type\n                  if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)\n                  elif [ \"${{ github.event.before }}\" != \"0000000000000000000000000000000000000000\" ]; then\n                    # Push to existing branch - compare with previous commit\n                    # Fall back to default branch comparison if before SHA is unreachable (e.g. force-push, shallow clone)\n                    CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  else\n                    # New branch - compare against default branch\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  fi\n\n                  echo \"Files to check:\"\n                  echo \"$CHANGED_FILES\" | head -50 | sed 's/^/  /'\n                  echo \"\"\n\n                  # Check for proprietary paths\n                  VIOLATIONS=\"\"\n\n                  while IFS= read -r file; do\n                    [ -z \"$file\" ] && continue\n\n                    # Block all extensions/\n                    if echo \"$file\" | grep -qE \"^extensions/\"; then\n                      VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      continue\n                    fi\n\n                    # Block all apps/ except apps/oss-app/\n                    if echo \"$file\" | grep -qE \"^apps/\"; then\n                      if ! echo \"$file\" | grep -qE \"^apps/oss-app/\"; then\n                        VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      fi\n                    fi\n                  done <<< \"$CHANGED_FILES\"\n\n                  if [ -n \"$VIOLATIONS\" ]; then\n                    echo \"has_violations=true\" >> $GITHUB_OUTPUT\n                    echo \"violations<<EOF\" >> $GITHUB_OUTPUT\n                    printf \"%s\" \"$VIOLATIONS\" >> $GITHUB_OUTPUT\n                    echo \"EOF\" >> $GITHUB_OUTPUT\n\n                    echo \"❌ Files in proprietary paths detected!\"\n                    echo \"\"\n                    printf \"%s\" \"$VIOLATIONS\" | sed 's/^/  ❌ /'\n                    echo \"\"\n                    echo \"Proprietary paths:\"\n                    echo \"  - extensions/    (reserved for enterprise extensions)\"\n                    echo \"  - apps/*         (only apps/oss-app/ is allowed)\"\n                  else\n                    echo \"has_violations=false\" >> $GITHUB_OUTPUT\n                    echo \"✅ No proprietary paths detected\"\n                  fi",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 43,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 43,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 1222,
+                  "end": 1225
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "high",
+      "confidence": "High",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml",
+      "start_line": 42,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 41,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 100,
+                  "column": 20
+                },
+                "offset_span": {
+                  "start": 1144,
+                  "end": 4145
+                }
+              },
+              "feature": "name: Check for proprietary paths\n              id: check-paths\n              run: |\n                  echo \"🔍 Checking for proprietary paths...\"\n                  echo \"Trigger: ${{ github.event_name }}\"\n                  echo \"\"\n\n                  # Get changed files based on event type\n                  if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)\n                  elif [ \"${{ github.event.before }}\" != \"0000000000000000000000000000000000000000\" ]; then\n                    # Push to existing branch - compare with previous commit\n                    # Fall back to default branch comparison if before SHA is unreachable (e.g. force-push, shallow clone)\n                    CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  else\n                    # New branch - compare against default branch\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  fi\n\n                  echo \"Files to check:\"\n                  echo \"$CHANGED_FILES\" | head -50 | sed 's/^/  /'\n                  echo \"\"\n\n                  # Check for proprietary paths\n                  VIOLATIONS=\"\"\n\n                  while IFS= read -r file; do\n                    [ -z \"$file\" ] && continue\n\n                    # Block all extensions/\n                    if echo \"$file\" | grep -qE \"^extensions/\"; then\n                      VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      continue\n                    fi\n\n                    # Block all apps/ except apps/oss-app/\n                    if echo \"$file\" | grep -qE \"^apps/\"; then\n                      if ! echo \"$file\" | grep -qE \"^apps/oss-app/\"; then\n                        VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      fi\n                    fi\n                  done <<< \"$CHANGED_FILES\"\n\n                  if [ -n \"$VIOLATIONS\" ]; then\n                    echo \"has_violations=true\" >> $GITHUB_OUTPUT\n                    echo \"violations<<EOF\" >> $GITHUB_OUTPUT\n                    printf \"%s\" \"$VIOLATIONS\" >> $GITHUB_OUTPUT\n                    echo \"EOF\" >> $GITHUB_OUTPUT\n\n                    echo \"❌ Files in proprietary paths detected!\"\n                    echo \"\"\n                    printf \"%s\" \"$VIOLATIONS\" | sed 's/^/  ❌ /'\n                    echo \"\"\n                    echo \"Proprietary paths:\"\n                    echo \"  - extensions/    (reserved for enterprise extensions)\"\n                    echo \"  - apps/*         (only apps/oss-app/ is allowed)\"\n                  else\n                    echo \"has_violations=false\" >> $GITHUB_OUTPUT\n                    echo \"✅ No proprietary paths detected\"\n                  fi",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 652,
+                  "fragment": {
+                    "Raw": "github.event.repository.default_branch"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 54,
+                  "column": 149
+                },
+                "end_point": {
+                  "row": 54,
+                  "column": 187
+                },
+                "offset_span": {
+                  "start": 2064,
+                  "end": 2102
+                }
+              },
+              "feature": "|\n                  echo \"🔍 Checking for proprietary paths...\"\n                  echo \"Trigger: ${{ github.event_name }}\"\n                  echo \"\"\n\n                  # Get changed files based on event type\n                  if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)\n                  elif [ \"${{ github.event.before }}\" != \"0000000000000000000000000000000000000000\" ]; then\n                    # Push to existing branch - compare with previous commit\n                    # Fall back to default branch comparison if before SHA is unreachable (e.g. force-push, shallow clone)\n                    CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  else\n                    # New branch - compare against default branch\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  fi\n\n                  echo \"Files to check:\"\n                  echo \"$CHANGED_FILES\" | head -50 | sed 's/^/  /'\n                  echo \"\"\n\n                  # Check for proprietary paths\n                  VIOLATIONS=\"\"\n\n                  while IFS= read -r file; do\n                    [ -z \"$file\" ] && continue\n\n                    # Block all extensions/\n                    if echo \"$file\" | grep -qE \"^extensions/\"; then\n                      VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      continue\n                    fi\n\n                    # Block all apps/ except apps/oss-app/\n                    if echo \"$file\" | grep -qE \"^apps/\"; then\n                      if ! echo \"$file\" | grep -qE \"^apps/oss-app/\"; then\n                        VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      fi\n                    fi\n                  done <<< \"$CHANGED_FILES\"\n\n                  if [ -n \"$VIOLATIONS\" ]; then\n                    echo \"has_violations=true\" >> $GITHUB_OUTPUT\n                    echo \"violations<<EOF\" >> $GITHUB_OUTPUT\n                    printf \"%s\" \"$VIOLATIONS\" >> $GITHUB_OUTPUT\n                    echo \"EOF\" >> $GITHUB_OUTPUT\n\n                    echo \"❌ Files in proprietary paths detected!\"\n                    echo \"\"\n                    printf \"%s\" \"$VIOLATIONS\" | sed 's/^/  ❌ /'\n                    echo \"\"\n                    echo \"Proprietary paths:\"\n                    echo \"  - extensions/    (reserved for enterprise extensions)\"\n                    echo \"  - apps/*         (only apps/oss-app/ is allowed)\"\n                  else\n                    echo \"has_violations=false\" >> $GITHUB_OUTPUT\n                    echo \"✅ No proprietary paths detected\"\n                  fi",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 43,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 43,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 1222,
+                  "end": 1225
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "high",
+      "confidence": "High",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml",
+      "start_line": 42,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 41,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 100,
+                  "column": 20
+                },
+                "offset_span": {
+                  "start": 1144,
+                  "end": 4145
+                }
+              },
+              "feature": "name: Check for proprietary paths\n              id: check-paths\n              run: |\n                  echo \"🔍 Checking for proprietary paths...\"\n                  echo \"Trigger: ${{ github.event_name }}\"\n                  echo \"\"\n\n                  # Get changed files based on event type\n                  if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)\n                  elif [ \"${{ github.event.before }}\" != \"0000000000000000000000000000000000000000\" ]; then\n                    # Push to existing branch - compare with previous commit\n                    # Fall back to default branch comparison if before SHA is unreachable (e.g. force-push, shallow clone)\n                    CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  else\n                    # New branch - compare against default branch\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  fi\n\n                  echo \"Files to check:\"\n                  echo \"$CHANGED_FILES\" | head -50 | sed 's/^/  /'\n                  echo \"\"\n\n                  # Check for proprietary paths\n                  VIOLATIONS=\"\"\n\n                  while IFS= read -r file; do\n                    [ -z \"$file\" ] && continue\n\n                    # Block all extensions/\n                    if echo \"$file\" | grep -qE \"^extensions/\"; then\n                      VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      continue\n                    fi\n\n                    # Block all apps/ except apps/oss-app/\n                    if echo \"$file\" | grep -qE \"^apps/\"; then\n                      if ! echo \"$file\" | grep -qE \"^apps/oss-app/\"; then\n                        VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      fi\n                    fi\n                  done <<< \"$CHANGED_FILES\"\n\n                  if [ -n \"$VIOLATIONS\" ]; then\n                    echo \"has_violations=true\" >> $GITHUB_OUTPUT\n                    echo \"violations<<EOF\" >> $GITHUB_OUTPUT\n                    printf \"%s\" \"$VIOLATIONS\" >> $GITHUB_OUTPUT\n                    echo \"EOF\" >> $GITHUB_OUTPUT\n\n                    echo \"❌ Files in proprietary paths detected!\"\n                    echo \"\"\n                    printf \"%s\" \"$VIOLATIONS\" | sed 's/^/  ❌ /'\n                    echo \"\"\n                    echo \"Proprietary paths:\"\n                    echo \"  - extensions/    (reserved for enterprise extensions)\"\n                    echo \"  - apps/*         (only apps/oss-app/ is allowed)\"\n                  else\n                    echo \"has_violations=false\" >> $GITHUB_OUTPUT\n                    echo \"✅ No proprietary paths detected\"\n                  fi",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 841,
+                  "fragment": {
+                    "Raw": "github.event.repository.default_branch"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 57,
+                  "column": 68
+                },
+                "end_point": {
+                  "row": 57,
+                  "column": 106
+                },
+                "offset_span": {
+                  "start": 2307,
+                  "end": 2345
+                }
+              },
+              "feature": "|\n                  echo \"🔍 Checking for proprietary paths...\"\n                  echo \"Trigger: ${{ github.event_name }}\"\n                  echo \"\"\n\n                  # Get changed files based on event type\n                  if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)\n                  elif [ \"${{ github.event.before }}\" != \"0000000000000000000000000000000000000000\" ]; then\n                    # Push to existing branch - compare with previous commit\n                    # Fall back to default branch comparison if before SHA is unreachable (e.g. force-push, shallow clone)\n                    CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  else\n                    # New branch - compare against default branch\n                    CHANGED_FILES=$(git diff --name-only origin/${{ github.event.repository.default_branch }}...${{ github.sha }} 2>/dev/null || echo \"\")\n                  fi\n\n                  echo \"Files to check:\"\n                  echo \"$CHANGED_FILES\" | head -50 | sed 's/^/  /'\n                  echo \"\"\n\n                  # Check for proprietary paths\n                  VIOLATIONS=\"\"\n\n                  while IFS= read -r file; do\n                    [ -z \"$file\" ] && continue\n\n                    # Block all extensions/\n                    if echo \"$file\" | grep -qE \"^extensions/\"; then\n                      VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      continue\n                    fi\n\n                    # Block all apps/ except apps/oss-app/\n                    if echo \"$file\" | grep -qE \"^apps/\"; then\n                      if ! echo \"$file\" | grep -qE \"^apps/oss-app/\"; then\n                        VIOLATIONS=\"$VIOLATIONS$file\\n\"\n                      fi\n                    fi\n                  done <<< \"$CHANGED_FILES\"\n\n                  if [ -n \"$VIOLATIONS\" ]; then\n                    echo \"has_violations=true\" >> $GITHUB_OUTPUT\n                    echo \"violations<<EOF\" >> $GITHUB_OUTPUT\n                    printf \"%s\" \"$VIOLATIONS\" >> $GITHUB_OUTPUT\n                    echo \"EOF\" >> $GITHUB_OUTPUT\n\n                    echo \"❌ Files in proprietary paths detected!\"\n                    echo \"\"\n                    printf \"%s\" \"$VIOLATIONS\" | sed 's/^/  ❌ /'\n                    echo \"\"\n                    echo \"Proprietary paths:\"\n                    echo \"  - extensions/    (reserved for enterprise extensions)\"\n                    echo \"  - apps/*         (only apps/oss-app/ is allowed)\"\n                  else\n                    echo \"has_violations=false\" >> $GITHUB_OUTPUT\n                    echo \"✅ No proprietary paths detected\"\n                  fi",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 43,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 43,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 1222,
+                  "end": 1225
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml",
+      "start_line": 38,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/proprietary-path-guard.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "check-proprietary-paths"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 37,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 37,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 1056,
+                  "end": 1075
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 38,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 37,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 37,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 1127,
+                  "end": 1152
+                }
+              },
+              "feature": "uses: actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 103,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 102,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 102,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 3646,
+                  "end": 3671
+                }
+              },
+              "feature": "uses: actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "use-trusted-publishing",
+      "severity": "informational",
+      "confidence": "High",
+      "message": "prefer trusted publishing for authentication",
+      "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 138,
+      "raw": {
+        "ident": "use-trusted-publishing",
+        "desc": "prefer trusted publishing for authentication",
+        "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+        "determinations": {
+          "confidence": "High",
+          "severity": "Informational",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 6
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 137,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 140,
+                  "column": 59
+                },
+                "offset_span": {
+                  "start": 4921,
+                  "end": 5115
+                }
+              },
+              "feature": "name: Publish\n              run: pnpm --filter @flowiseai/agentflow publish --no-git-checks --tag ${{ inputs.tag }}\n              env:\n                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 6
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 138,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 138,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 4949,
+                  "end": 4952
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "this command",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 6
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Regex": "pnpm\\s+\\-\\-filter\\s+@flowiseai/agentflow\\s+publish\\s+\\-\\-no\\-git\\-checks\\s+\\-\\-tag"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 138,
+                  "column": 19
+                },
+                "end_point": {
+                  "row": 138,
+                  "column": 83
+                },
+                "offset_span": {
+                  "start": 4954,
+                  "end": 5018
+                }
+              },
+              "feature": "pnpm --filter @flowiseai/agentflow publish --no-git-checks --tag ${{ inputs.tag }}",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "informational",
+      "confidence": "Low",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 133,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Informational",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 5
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 132,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 135,
+                  "column": 47
+                },
+                "offset_span": {
+                  "start": 4737,
+                  "end": 4905
+                }
+              },
+              "feature": "name: Log version\n              run: |\n                  echo \"Publishing version: ${{ needs.dry-run.outputs.version }}\"\n                  echo \"Tag: ${{ inputs.tag }}\"",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 5
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 27,
+                  "fragment": {
+                    "Raw": "needs.dry-run.outputs.version"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 134,
+                  "column": 48
+                },
+                "end_point": {
+                  "row": 134,
+                  "column": 77
+                },
+                "offset_span": {
+                  "start": 4824,
+                  "end": 4853
+                }
+              },
+              "feature": "|\n                  echo \"Publishing version: ${{ needs.dry-run.outputs.version }}\"\n                  echo \"Tag: ${{ inputs.tag }}\"",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 5
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 133,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 133,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 4769,
+                  "end": 4772
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "template-injection",
+      "severity": "informational",
+      "confidence": "Low",
+      "message": "code injection via template expansion",
+      "url": "https://docs.zizmor.sh/audits/#template-injection",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 143,
+      "raw": {
+        "ident": "template-injection",
+        "desc": "code injection via template expansion",
+        "url": "https://docs.zizmor.sh/audits/#template-injection",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Informational",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "this step",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 7
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Hidden"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 142,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 159,
+                  "column": 0
+                },
+                "offset_span": {
+                  "start": 5131,
+                  "end": 6087
+                }
+              },
+              "feature": "name: Create version bump PR\n              run: |\n                  VERSION=\"${{ needs.dry-run.outputs.version }}\"\n                  BRANCH=\"chore/bump-agentflow-${VERSION}\"\n                  git config user.name \"github-actions[bot]\"\n                  git config user.email \"github-actions[bot]@users.noreply.github.com\"\n                  git checkout -b \"$BRANCH\"\n                  git add packages/agentflow/package.json\n                  git commit -m \"chore: bump @flowiseai/agentflow to ${VERSION}\"\n                  git push -u origin \"$BRANCH\"\n                  gh pr create \\\n                    --title \"chore: bump @flowiseai/agentflow to ${VERSION}\" \\\n                    --body \"Automated version bump after publishing \\`@flowiseai/agentflow@${VERSION}\\` to npm with tag \\`${{ inputs.tag }}\\`.\" \\\n                    --base main \\\n                    --head \"$BRANCH\"\n              env:\n                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "may expand into attacker-controllable code",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 7
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 10,
+                  "fragment": {
+                    "Raw": "needs.dry-run.outputs.version"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 144,
+                  "column": 31
+                },
+                "end_point": {
+                  "row": 144,
+                  "column": 60
+                },
+                "offset_span": {
+                  "start": 5212,
+                  "end": 5241
+                }
+              },
+              "feature": "|\n                  VERSION=\"${{ needs.dry-run.outputs.version }}\"\n                  BRANCH=\"chore/bump-agentflow-${VERSION}\"\n                  git config user.name \"github-actions[bot]\"\n                  git config user.email \"github-actions[bot]@users.noreply.github.com\"\n                  git checkout -b \"$BRANCH\"\n                  git add packages/agentflow/package.json\n                  git commit -m \"chore: bump @flowiseai/agentflow to ${VERSION}\"\n                  git push -u origin \"$BRANCH\"\n                  gh pr create \\\n                    --title \"chore: bump @flowiseai/agentflow to ${VERSION}\" \\\n                    --body \"Automated version bump after publishing \\`@flowiseai/agentflow@${VERSION}\\` to npm with tag \\`${{ inputs.tag }}\\`.\" \\\n                    --base main \\\n                    --head \"$BRANCH\"",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "this run block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 7
+                  },
+                  {
+                    "Key": "run"
+                  }
+                ]
+              },
+              "feature_kind": "KeyOnly",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 143,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 143,
+                  "column": 17
+                },
+                "offset_span": {
+                  "start": 5174,
+                  "end": 5177
+                }
+              },
+              "feature": "run",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 38,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 37,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 37,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 1133,
+                  "end": 1152
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 40,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "pnpm/action-setup@v4"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 39,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 39,
+                  "column": 40
+                },
+                "offset_span": {
+                  "start": 1174,
+                  "end": 1194
+                }
+              },
+              "feature": "pnpm/action-setup@v4",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 44,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "dry-run"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/setup-node@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 43,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 43,
+                  "column": 41
+                },
+                "offset_span": {
+                  "start": 1271,
+                  "end": 1292
+                }
+              },
+              "feature": "actions/setup-node@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 103,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 102,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 102,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 3652,
+                  "end": 3671
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 105,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 1
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "pnpm/action-setup@v4"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 104,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 104,
+                  "column": 40
+                },
+                "offset_span": {
+                  "start": 3693,
+                  "end": 3713
+                }
+              },
+              "feature": "pnpm/action-setup@v4",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml",
+      "start_line": 109,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/publish-agentflow.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "publish"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 2
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/setup-node@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 108,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 108,
+                  "column": 41
+                },
+                "offset_span": {
+                  "start": 3790,
+                  "end": 3811
+                }
+              },
+              "feature": "actions/setup-node@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "artipacked",
+      "severity": "low",
+      "confidence": "Low",
+      "message": "credential persistence through GitHub Actions artifacts",
+      "url": "https://docs.zizmor.sh/audits/#artipacked",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/test_docker_build.yml",
+      "start_line": 18,
+      "raw": {
+        "ident": "artipacked",
+        "desc": "credential persistence through GitHub Actions artifacts",
+        "url": "https://docs.zizmor.sh/audits/#artipacked",
+        "determinations": {
+          "confidence": "Low",
+          "severity": "Low",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/test_docker_build.yml"
+                }
+              },
+              "annotation": "does not set persist-credentials: false",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 17,
+                  "column": 14
+                },
+                "end_point": {
+                  "row": 17,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 286,
+                  "end": 311
+                }
+              },
+              "feature": "uses: actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "excessive-permissions",
+      "severity": "medium",
+      "confidence": "Medium",
+      "message": "overly broad permissions",
+      "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/test_docker_build.yml",
+      "start_line": 13,
+      "raw": {
+        "ident": "excessive-permissions",
+        "desc": "overly broad permissions",
+        "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+        "determinations": {
+          "confidence": "Medium",
+          "severity": "Medium",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/test_docker_build.yml"
+                }
+              },
+              "annotation": "this job",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Related"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 12,
+                  "column": 4
+                },
+                "end_point": {
+                  "row": 19,
+                  "column": 0
+                },
+                "offset_span": {
+                  "start": 164,
+                  "end": 368
+                }
+              },
+              "feature": "    build:\n        runs-on: ubuntu-latest\n        env:\n            PUPPETEER_SKIP_DOWNLOAD: true\n        steps:\n            - uses: actions/checkout@v6\n            - run: docker build --no-cache -t flowise .\n",
+              "comments": []
+            }
+          },
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/test_docker_build.yml"
+                }
+              },
+              "annotation": "default permissions used due to no permissions: block",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  }
+                ]
+              },
+              "feature_kind": "Normal",
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 12,
+                  "column": 4
+                },
+                "end_point": {
+                  "row": 19,
+                  "column": 0
+                },
+                "offset_span": {
+                  "start": 164,
+                  "end": 368
+                }
+              },
+              "feature": "    build:\n        runs-on: ubuntu-latest\n        env:\n            PUPPETEER_SKIP_DOWNLOAD: true\n        steps:\n            - uses: actions/checkout@v6\n            - run: docker build --no-cache -t flowise .\n",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    },
+    {
+      "rule_id": "unpinned-uses",
+      "severity": "high",
+      "confidence": "High",
+      "message": "unpinned action reference",
+      "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "workflow_file": "/app/data/repos/Flowise/.github/workflows/test_docker_build.yml",
+      "start_line": 18,
+      "raw": {
+        "ident": "unpinned-uses",
+        "desc": "unpinned action reference",
+        "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+        "determinations": {
+          "confidence": "High",
+          "severity": "High",
+          "persona": "Regular"
+        },
+        "locations": [
+          {
+            "symbolic": {
+              "key": {
+                "Local": {
+                  "prefix": "/app/data/repos/Flowise",
+                  "given_path": "/app/data/repos/Flowise/.github/workflows/test_docker_build.yml"
+                }
+              },
+              "annotation": "action is not pinned to a hash (required by blanket policy)",
+              "route": {
+                "route": [
+                  {
+                    "Key": "jobs"
+                  },
+                  {
+                    "Key": "build"
+                  },
+                  {
+                    "Key": "steps"
+                  },
+                  {
+                    "Index": 0
+                  },
+                  {
+                    "Key": "uses"
+                  }
+                ]
+              },
+              "feature_kind": {
+                "Subfeature": {
+                  "after": 0,
+                  "fragment": {
+                    "Raw": "actions/checkout@v6"
+                  }
+                }
+              },
+              "kind": "Primary"
+            },
+            "concrete": {
+              "location": {
+                "start_point": {
+                  "row": 17,
+                  "column": 20
+                },
+                "end_point": {
+                  "row": 17,
+                  "column": 39
+                },
+                "offset_span": {
+                  "start": 292,
+                  "end": 311
+                }
+              },
+              "feature": "actions/checkout@v6",
+              "comments": []
+            }
+          }
+        ],
+        "ignored": false
+      }
+    }
+  ]
+}

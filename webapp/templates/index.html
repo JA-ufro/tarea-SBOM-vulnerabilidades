@@ -23,7 +23,22 @@
     <a class="tab {% if tab == 'analysis' %}active{% endif %}" href="/?tab=analysis">Analisis General</a>
     <a class="tab {% if tab == 'grype' %}active{% endif %}" href="/?tab=grype">Analisis Grype</a>
     <a class="tab {% if tab == 'codeql' %}active{% endif %}" href="/?tab=codeql">Analisis CodeQL</a>
+    <a class="tab {% if tab == 'workflows' %}active{% endif %}" href="/?tab=workflows">Analisis Workflows</a>
   </nav>
+
+  {% macro advisory_link(value, empty='-') -%}
+    {% set raw = (value or '')|string|trim %}
+    {% set upper = raw|upper %}
+    {% if not raw %}
+      {{ empty }}
+    {% elif upper.startswith('CVE-') %}
+      <a href="https://nvd.nist.gov/vuln/detail/{{ upper }}" target="_blank" rel="noopener noreferrer">{{ raw }}</a>
+    {% elif upper.startswith('GHSA-') %}
+      <a href="https://github.com/advisories/{{ upper }}" target="_blank" rel="noopener noreferrer">{{ raw }}</a>
+    {% else %}
+      {{ raw }}
+    {% endif %}
+  {%- endmacro %}
 
   <main>
     {% if tab == 'pipeline' %}
@@ -36,6 +51,7 @@
         <button data-action="sbom" class="btn">Generar SBOM</button>
         <button data-action="codeql" class="btn">Generar CodeQL</button>
         <button data-action="grype" class="btn">Generar Grype</button>
+        <button data-action="workflows" class="btn">Analizar Workflows</button>
         <button data-action="all" class="btn primary">Ejecutar todo</button>
         <button id="reimport-btn" class="btn ghost">Reimportar desde data/results</button>
       </div>
@@ -68,6 +84,7 @@
           </label>
           <input type="hidden" name="grype_repo" value="{{ selected_grype_repo }}">
           <input type="hidden" name="codeql_repo" value="{{ selected_codeql_repo }}">
+          <input type="hidden" name="workflows_repo" value="{{ selected_workflows_repo }}">
           <button class="btn" type="submit">Aplicar</button>
         </form>
       </div>
@@ -78,82 +95,117 @@
         <p>Si ya tienes resultados JSON, ve a la pestana Pipeline y usa <strong>Reimportar desde data/results</strong>.</p>
       </div>
       {% else %}
-      <div class="kpis">
-        <article>
-          <h3>Repos analizados</h3>
-          <p>{{ summary.repos_count }}</p>
-        </article>
-        <article>
-          <h3>Dependencias (SBOM)</h3>
-          <p>{{ summary.total_dependencies }}</p>
-        </article>
-        <article>
-          <h3>Vulnerabilidades (Grype)</h3>
-          <p>{{ summary.total_grype_vulns }}</p>
-        </article>
-        <article>
-          <h3>Issues (CodeQL)</h3>
-          <p>{{ summary.total_codeql_issues }}</p>
-        </article>
-      </div>
+      <div class="cards-stack">
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Analisis cuantitativo consolidado</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <div class="kpis">
+              <article>
+                <h3>Repos analizados</h3>
+                <p>{{ summary.repos_count }}</p>
+              </article>
+              <article>
+                <h3>Dependencias (SBOM)</h3>
+                <p>{{ summary.total_dependencies }}</p>
+              </article>
+              <article>
+                <h3>Vulnerabilidades (Grype)</h3>
+                <p>{{ summary.total_grype_vulns }}</p>
+              </article>
+              <article>
+                <h3>Issues (CodeQL)</h3>
+                <p>{{ summary.total_codeql_issues }}</p>
+              </article>
+              <article>
+                <h3>Hallazgos (Zizmor)</h3>
+                <p>{{ summary.total_zizmor_findings }}</p>
+              </article>
+            </div>
 
-      <section class="chart-card">
-        <h3>Comparacion por repositorio</h3>
-        <div class="metric-filters" id="chart-metric-filters">
-          <label><input type="checkbox" data-dataset="0" checked> total_dependencies</label>
-          <label><input type="checkbox" data-dataset="1" checked> total_grype_vulns</label>
-          <label><input type="checkbox" data-dataset="2" checked> total_codeql_issues</label>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="repo-comparison-chart" data-by-repo='{{ by_repo|tojson }}'></canvas>
-        </div>
-      </section>
+            <section class="chart-card">
+              <h3>Comparacion por repositorio</h3>
+              <div class="metric-filters" id="chart-metric-filters">
+                <label><input type="checkbox" data-dataset="0" checked> total_dependencies</label>
+                <label><input type="checkbox" data-dataset="1" checked> total_grype_vulns</label>
+                <label><input type="checkbox" data-dataset="2" checked> total_codeql_issues</label>
+                <label><input type="checkbox" data-dataset="3" checked> total_zizmor_findings</label>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="repo-comparison-chart" data-by-repo='{{ by_repo|tojson }}'></canvas>
+              </div>
+            </section>
 
-      <div class="split">
-        <section>
-          <h3>Consolidado por repositorio</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Repo</th>
-                <th>Dependencias</th>
-                <th>Grype</th>
-                <th>CodeQL</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for row in by_repo %}
-              <tr>
-                <td>{{ row.repo }}</td>
-                <td>{{ row.total_dependencies }}</td>
-                <td>{{ row.total_grype_vulns }}</td>
-                <td>{{ row.total_codeql_issues }}</td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+            <section class="split">
+              <div>
+                <h3>Distribucion Grype (global)</h3>
+                <table>
+                  <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
+                  <tbody>
+                    {% for row in grype_severity %}
+                    <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3>Niveles CodeQL (global)</h3>
+                <table>
+                  <thead><tr><th>Nivel</th><th>Cantidad</th></tr></thead>
+                  <tbody>
+                    {% for row in codeql_levels %}
+                    <tr><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section>
+              <h3>Severidad Zizmor (global)</h3>
+              <table>
+                <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
+                <tbody>
+                  {% for row in workflows_zizmor_severity %}
+                  <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </section>
+          </div>
         </section>
 
-        <section>
-          <h3>Distribucion Grype (global)</h3>
-          <table>
-            <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
-            <tbody>
-              {% for row in grype_severity %}
-              <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
-
-          <h3>Niveles CodeQL (global)</h3>
-          <table>
-            <thead><tr><th>Nivel</th><th>Cantidad</th></tr></thead>
-            <tbody>
-              {% for row in codeql_levels %}
-              <tr><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Consolidado por repositorio</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Repo</th>
+                  <th>Dependencias</th>
+                  <th>Grype</th>
+                  <th>CodeQL</th>
+                  <th>Zizmor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in by_repo %}
+                <tr>
+                  <td>{{ row.repo }}</td>
+                  <td>{{ row.total_dependencies }}</td>
+                  <td>{{ row.total_grype_vulns }}</td>
+                  <td>{{ row.total_codeql_issues }}</td>
+                  <td>{{ row.total_zizmor_findings }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
         </section>
       </div>
       {% endif %}
@@ -182,6 +234,7 @@
             </select>
           </label>
           <input type="hidden" name="codeql_repo" value="{{ selected_codeql_repo }}">
+          <input type="hidden" name="workflows_repo" value="{{ selected_workflows_repo }}">
           <button class="btn" type="submit">Aplicar</button>
         </form>
       </div>
@@ -191,50 +244,109 @@
         <p>No hay datos persistidos aun.</p>
       </div>
       {% else %}
-      <section>
-        <h3>Distribucion de severidad</h3>
-        <table>
-          <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
-          <tbody>
-            {% for row in grype_severity %}
-            <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </section>
+      <div class="cards-stack">
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Vulnerabilidades por repositorio y severidad</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Vulnerabilidades por repositorio</h3>
+              <div class="chart-wrap">
+                <canvas id="grype-repo-chart" data-points='{{ grype_by_repo|tojson }}'></canvas>
+              </div>
+            </section>
 
-      <section>
-        <h3>Vulnerabilidades deduplicadas por ID/CVE</h3>
-        <p class="muted">Si una vulnerabilidad aparece en multiples repos, se muestra una sola fila y la columna repos lista todos los afectados.</p>
-        <table>
-          <thead>
-            <tr>
-              <th>ID principal</th>
-              <th>CVE</th>
-              <th>Severidad</th>
-              <th>CVSS</th>
-              <th>Fix</th>
-              <th>Repos</th>
-              <th>Paquetes</th>
-              <th>Descripcion</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for v in grype_vulns %}
-            <tr>
-              <td>{{ v.vuln_id }}</td>
-              <td>{{ v.cve_id or '-' }}</td>
-              <td><span class="badge {{ v.severity }}">{{ v.severity }}</span></td>
-              <td>{% if v.cvss_score and v.cvss_score > 0 %}{{ '%.1f'|format(v.cvss_score) }}{% else %}-{% endif %}</td>
-              <td>{{ v.fix_version }}</td>
-              <td class="wrap">{{ v.repos_text }}</td>
-              <td class="wrap">{{ v.packages_text }}</td>
-              <td class="wrap">{{ v.description }}</td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </section>
+            <section class="split">
+              <div>
+                <h3>Vulnerabilidades por repositorio</h3>
+                <table>
+                  <thead><tr><th>Repo</th><th>Total vulnerabilidades</th></tr></thead>
+                  <tbody>
+                    {% for row in grype_by_repo %}
+                    <tr><td>{{ row.repo }}</td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3>Distribucion de severidad</h3>
+                <table>
+                  <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
+                  <tbody>
+                    {% for row in grype_severity %}
+                    <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Frecuencia de vulnerabilidades por paquete</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Grafico por paquete</h3>
+              <div class="chart-wrap">
+                <canvas id="grype-package-chart" data-points='{{ grype_packages_global|tojson }}'></canvas>
+              </div>
+            </section>
+            <h3>Top paquetes con vulnerabilidades</h3>
+            <table>
+              <thead><tr><th>Paquete</th><th>Cantidad</th></tr></thead>
+              <tbody>
+                {% for row in grype_packages_global %}
+                <tr><td>{{ row.package_name }}</td><td>{{ row.count }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Vulnerabilidades deduplicadas por ID/CVE</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <p class="muted table-note">Si una vulnerabilidad aparece en multiples repos, se muestra una sola fila y la columna repos lista todos los afectados.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID principal</th>
+                  <th>CVE</th>
+                  <th>Severidad</th>
+                  <th>CVSS</th>
+                  <th>Fix</th>
+                  <th>Repos</th>
+                  <th>Paquetes</th>
+                  <th>Descripcion</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for v in grype_vulns %}
+                <tr>
+                  <td>{{ advisory_link(v.vuln_id) }}</td>
+                  <td>{{ advisory_link(v.cve_id) }}</td>
+                  <td><span class="badge {{ v.severity }}">{{ v.severity }}</span></td>
+                  <td>{% if v.cvss_score and v.cvss_score > 0 %}{{ '%.1f'|format(v.cvss_score) }}{% else %}-{% endif %}</td>
+                  <td>{{ v.fix_version }}</td>
+                  <td class="wrap">{{ v.repos_text }}</td>
+                  <td class="wrap">{{ v.packages_text }}</td>
+                  <td class="wrap">{{ v.description }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
       {% endif %}
     </section>
     {% endif %}
@@ -261,6 +373,7 @@
             </select>
           </label>
           <input type="hidden" name="grype_repo" value="{{ selected_grype_repo }}">
+          <input type="hidden" name="workflows_repo" value="{{ selected_workflows_repo }}">
           <button class="btn" type="submit">Aplicar</button>
         </form>
       </div>
@@ -270,70 +383,337 @@
         <p>No hay datos persistidos aun.</p>
       </div>
       {% else %}
-      <section class="split">
-        <div>
-          <h3>Issues por repositorio</h3>
-          <table>
-            <thead><tr><th>Repo</th><th>Total issues</th></tr></thead>
-            <tbody>
-              {% for row in by_repo %}
-              <tr><td>{{ row.repo }}</td><td>{{ row.total_codeql_issues }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-        <div>
-          <h3>Distribucion por nivel</h3>
-          <table>
-            <thead><tr><th>Nivel</th><th>Cantidad</th></tr></thead>
-            <tbody>
-              {% for row in codeql_levels %}
-              <tr><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <div class="cards-stack">
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Problemas por repositorio</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Grafico de issues por repo</h3>
+              <div class="chart-wrap">
+                <canvas id="codeql-repo-chart" data-points='{{ codeql_by_repo|tojson }}'></canvas>
+              </div>
+            </section>
+            <section class="split">
+              <div>
+                <h3>Issues por repositorio</h3>
+                <table>
+                  <thead><tr><th>Repo</th><th>Total issues</th></tr></thead>
+                  <tbody>
+                    {% for row in codeql_by_repo %}
+                    <tr><td>{{ row.repo }}</td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3>Distribucion por nivel</h3>
+                <table>
+                  <thead><tr><th>Nivel</th><th>Cantidad</th></tr></thead>
+                  <tbody>
+                    {% for row in codeql_levels %}
+                    <tr><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
 
-      <section>
-        <h3>Reglas CodeQL mas frecuentes</h3>
-        <table>
-          <thead><tr><th>Regla</th><th>Nivel</th><th>Cantidad</th></tr></thead>
-          <tbody>
-            {% for row in codeql_rules %}
-            <tr><td>{{ row.rule_id }}</td><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </section>
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Frecuencia de problemas por regla en CodeQL</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Frecuencia de reglas</h3>
+              <div class="chart-wrap">
+                <canvas id="codeql-rule-chart" data-points='{{ codeql_rules|tojson }}'></canvas>
+              </div>
+            </section>
+            <h3>Reglas CodeQL mas frecuentes</h3>
+            <table>
+              <thead><tr><th>Regla</th><th>Nivel</th><th>Cantidad</th></tr></thead>
+              <tbody>
+                {% for row in codeql_rules %}
+                <tr><td>{{ row.rule_id }}</td><td>{{ row.level }}</td><td>{{ row.count }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section>
-        <h3>Detalle de warnings/issues CodeQL</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Repo</th>
-              <th>Regla</th>
-              <th>Nivel</th>
-              <th>Archivo</th>
-              <th>Linea</th>
-              <th>Descripcion</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for issue in codeql_issues %}
-            <tr>
-              <td>{{ issue.repo }}</td>
-              <td>{{ issue.rule_id }}</td>
-              <td>{{ issue.level }}</td>
-              <td class="wrap">{{ issue.file }}</td>
-              <td>{{ issue.start_line or '-' }}</td>
-              <td class="wrap">{{ issue.message }}</td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </section>
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Detalle de warnings/issues CodeQL</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Repo</th>
+                  <th>Regla</th>
+                  <th>Nivel</th>
+                  <th>Archivo</th>
+                  <th>Linea</th>
+                  <th>Descripcion</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for issue in codeql_issues %}
+                <tr>
+                  <td>{{ issue.repo }}</td>
+                  <td>{{ issue.rule_id }}</td>
+                  <td>{{ issue.level }}</td>
+                  <td class="wrap">{{ issue.file }}</td>
+                  <td>{{ issue.start_line or '-' }}</td>
+                  <td class="wrap">{{ issue.message }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if tab == 'workflows' %}
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Analisis Workflows</h2>
+        <form method="get" class="filters">
+          <input type="hidden" name="tab" value="workflows">
+          <label>Run
+            <select name="run_id">
+              {% for run in runs %}
+                <option value="{{ run.id }}" {% if selected_run == run.id %}selected{% endif %}>#{{ run.id }} - {{ run.status }} - {{ run.started_at }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>Repositorio
+            <select name="workflows_repo">
+              <option value="all" {% if selected_workflows_repo == 'all' %}selected{% endif %}>Todos</option>
+              {% for r in repo_options %}
+                <option value="{{ r }}" {% if selected_workflows_repo == r %}selected{% endif %}>{{ r }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <input type="hidden" name="grype_repo" value="{{ selected_grype_repo }}">
+          <input type="hidden" name="codeql_repo" value="{{ selected_codeql_repo }}">
+          <button class="btn" type="submit">Aplicar</button>
+        </form>
+      </div>
+
+      {% if not analysis_ready %}
+      <div class="empty">
+        <p>No hay datos persistidos aun.</p>
+      </div>
+      {% else %}
+      <div class="cards-stack">
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Hallazgos por repositorio y fuente</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Comparacion por repositorio</h3>
+              <div class="chart-wrap">
+                <canvas id="workflows-by-repo-chart" data-points='{{ workflows_by_repo|tojson }}'></canvas>
+              </div>
+            </section>
+            <section class="split">
+              <div>
+                <h3>Hallazgos por fuente</h3>
+                <table>
+                  <thead><tr><th>Fuente</th><th>Cantidad</th></tr></thead>
+                  <tbody>
+                    {% for row in workflows_source %}
+                    <tr><td>{{ row.source }}</td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3>Distribucion por severidad (Zizmor)</h3>
+                <table>
+                  <thead><tr><th>Severidad</th><th>Cantidad</th></tr></thead>
+                  <tbody>
+                    {% for row in workflows_zizmor_severity %}
+                    <tr><td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td><td>{{ row.count }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Zizmor (configuracion de workflows)</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Frecuencia de hallazgos por regla en zizmor</h3>
+              <div class="chart-wrap">
+                <canvas id="workflows-zizmor-rule-chart" data-points='{{ workflows_zizmor_rules_global|tojson }}'></canvas>
+              </div>
+            </section>
+
+            {% if workflows_zizmor %}
+            <table>
+              <thead><tr><th>Repo</th><th>Regla</th><th>Severidad</th><th>Confianza</th><th>Workflow</th><th>Lineas</th><th>Descripcion</th><th>Doc mitigacion</th></tr></thead>
+              <tbody>
+                {% for row in workflows_zizmor %}
+                <tr>
+                  <td>{{ row.repo }}</td>
+                  <td>{{ row.finding_id }}</td>
+                  <td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td>
+                  <td>{{ row.confidence }}</td>
+                  <td class="wrap">{{ row.workflow_file or '-' }}</td>
+                  <td>{{ row.lines_text }}</td>
+                  <td class="wrap">{{ row.message }}</td>
+                  <td>
+                    {% if row.url %}
+                    <a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">ver doc</a>
+                    {% else %}
+                    -
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% else %}
+            <p class="muted">Sin hallazgos de zizmor en la seleccion actual.</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>SBOM (componentes detectados en workflows)</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Dependencias por repo</h3>
+              <div class="chart-wrap">
+                <canvas id="workflows-sbom-repo-chart" data-points='{{ workflows_sbom_by_repo|tojson }}'></canvas>
+              </div>
+            </section>
+
+            {% if workflows_sbom %}
+            <table>
+              <thead><tr><th>Repo</th><th>Componente</th><th>Workflows</th><th>Detalle</th></tr></thead>
+              <tbody>
+                {% for row in workflows_sbom %}
+                <tr>
+                  <td>{{ row.repo }}</td>
+                  <td>{{ row.component }}</td>
+                  <td>
+                    {% if row.workflow_files %}
+                    <ul class="compact-list">
+                      {% for wf in row.workflow_files %}
+                      <li>{{ wf }}</li>
+                      {% endfor %}
+                    </ul>
+                    {% else %}
+                    -
+                    {% endif %}
+                  </td>
+                  <td class="wrap">{{ row.message }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% else %}
+            <p class="muted">Sin componentes de workflows reportados por SBOM en la seleccion actual.</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>Grype (vulnerabilidades en componentes de workflows)</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Hallazgos Grype por repo</h3>
+              <div class="chart-wrap">
+                <canvas id="workflows-grype-repo-chart" data-points='{{ workflows_grype_by_repo|tojson }}'></canvas>
+              </div>
+            </section>
+
+            {% if workflows_grype %}
+            <table>
+              <thead><tr><th>Repo</th><th>ID</th><th>CVE</th><th>Severidad</th><th>Paquete</th><th>Fix</th><th>Workflow</th><th>Descripcion</th></tr></thead>
+              <tbody>
+                {% for row in workflows_grype %}
+                <tr>
+                  <td>{{ row.repo }}</td>
+                  <td>{{ advisory_link(row.finding_id) }}</td>
+                  <td>{{ advisory_link(row.cve_id) }}</td>
+                  <td><span class="badge {{ row.severity }}">{{ row.severity }}</span></td>
+                  <td>{{ row.package_name or '-' }}</td>
+                  <td>{{ row.fix_version or 'N/A' }}</td>
+                  <td class="wrap">{{ row.workflow_file or '-' }}</td>
+                  <td class="wrap">{{ row.message }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% else %}
+            <p class="muted">Sin vulnerabilidades de workflows reportadas por Grype en la seleccion actual.</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="collapse-card">
+          <div class="collapse-head">
+            <h3>CodeQL (issues en archivos de workflows)</h3>
+            <button class="collapse-toggle" type="button" aria-expanded="true" aria-label="Colapsar tarjeta"><span class="chevron">▾</span></button>
+          </div>
+          <div class="collapse-body">
+            <section class="chart-card">
+              <h3>Hallazgos CodeQL por repo</h3>
+              <div class="chart-wrap">
+                <canvas id="workflows-codeql-repo-chart" data-points='{{ workflows_codeql_by_repo|tojson }}'></canvas>
+              </div>
+            </section>
+
+            {% if workflows_codeql %}
+            <table>
+              <thead><tr><th>Repo</th><th>Regla</th><th>Nivel</th><th>Workflow</th><th>Linea</th><th>Descripcion</th></tr></thead>
+              <tbody>
+                {% for row in workflows_codeql %}
+                <tr>
+                  <td>{{ row.repo }}</td>
+                  <td>{{ row.finding_id }}</td>
+                  <td>{{ row.severity }}</td>
+                  <td class="wrap">{{ row.workflow_file or '-' }}</td>
+                  <td>{{ row.start_line or '-' }}</td>
+                  <td class="wrap">{{ row.message }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% else %}
+            <p class="muted">Sin issues de CodeQL asociados a workflows en la seleccion actual.</p>
+            {% endif %}
+          </div>
+        </section>
+      </div>
       {% endif %}
     </section>
     {% endif %}

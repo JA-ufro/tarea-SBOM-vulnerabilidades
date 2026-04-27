@@ -1,0 +1,48 @@
+{
+  "total_issues": 2,
+  "issues_by_severity": {
+    "error": 0,
+    "warning": 2,
+    "note": 0
+  },
+  "issues": [
+    {
+      "rule_id": "py/unused-import",
+      "rule_index": 88,
+      "level": "warning",
+      "message": "Import of 'MagicMock' is not used.",
+      "file": "tests/test_flowise.py",
+      "region": {
+        "startLine": 2,
+        "endColumn": 43
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    },
+    {
+      "rule_id": "py/unused-import",
+      "rule_index": 88,
+      "level": "warning",
+      "message": "Import of 'IMessage' is not used.\nImport of 'IFileUpload' is not used.",
+      "file": "tests/test_flowise.py",
+      "region": {
+        "startLine": 3,
+        "endColumn": 67
+      },
+      "kind": "notApplicable",
+      "properties": {}
+    }
+  ],
+  "sarif_metadata": {
+    "version": "2.1.0",
+    "schema_uri": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool": {
+      "name": "CodeQL",
+      "version": "unknown",
+      "information_uri": ""
+    },
+    "languages": [
+      "python"
+    ]
+  }
+}

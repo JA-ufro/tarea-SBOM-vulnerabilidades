@@ -50,6 +50,33 @@ def _extract_cve_and_description(raw_match: dict[str, Any]) -> tuple[str | None,
     return None, description
 
 
+def _is_workflow_path(path: str | None) -> bool:
+    if not path:
+        return False
+    normalized = str(path).replace("\\", "/")
+    lower = normalized.lower()
+    return (
+        "/.github/workflows/" in lower
+        or lower.startswith(".github/workflows/")
+        or lower.endswith("/action.yml")
+        or lower.endswith("/action.yaml")
+        or lower == "action.yml"
+        or lower == "action.yaml"
+    )
+
+
+def _extract_workflow_path_from_locations(locations: Any) -> str:
+    if not isinstance(locations, list):
+        return ""
+    for loc in locations:
+        if not isinstance(loc, dict):
+            continue
+        candidate = str(loc.get("path") or loc.get("accessPath") or "")
+        if _is_workflow_path(candidate):
+            return candidate
+    return ""
+
+
 def import_results(trigger: str = "manual-import", notes: str = "") -> int:
     """Import JSON artifacts from data/results into SQLite.
 
@@ -69,6 +96,7 @@ def import_results(trigger: str = "manual-import", notes: str = "") -> int:
     codeql_count: dict[str, int] = defaultdict(int)
     codeql_levels: dict[str, Counter] = defaultdict(Counter)
     codeql_issue_rows: list[tuple[Any, ...]] = []
+    workflow_rows: list[tuple[Any, ...]] = []
 
     raw_lookup: dict[str, list[dict[str, Any]]] = {}
     if RESULTS_DIR.exists():
@@ -88,7 +116,54 @@ def import_results(trigger: str = "manual-import", notes: str = "") -> int:
             repos.add(repo)
             try:
                 data = _load_json(sbom_path)
-                dep_count[repo] = len(data.get("artifacts", []) or [])
+                artifacts = data.get("artifacts", []) or []
+                dep_count[repo] = len(artifacts)
+
+                for artifact in artifacts:
+                    if not isinstance(artifact, dict):
+                        continue
+                    artifact_type = str(artifact.get("type") or "").lower()
+                    workflow_file = _extract_workflow_path_from_locations(artifact.get("locations"))
+                    if artifact_type != "github-action" and not workflow_file:
+                        continue
+
+                    package_name = str(artifact.get("name") or "")
+                    version = str(artifact.get("version") or "")
+                    purl = str(artifact.get("purl") or "")
+                    finding_id = purl or f"{package_name}@{version}".strip("@") or package_name
+                    message = (
+                        f"Componente de workflow detectado por SBOM: {package_name}@{version}"
+                        if package_name or version
+                        else "Componente de workflow detectado por SBOM"
+                    )
+
+                    workflow_rows.append(
+                        (
+                            run_id,
+                            repo,
+                            "sbom",
+                            finding_id,
+                            "unknown",
+                            "unknown",
+                            workflow_file,
+                            None,
+                            package_name,
+                            None,
+                            0.0,
+                            "N/A",
+                            message,
+                            "",
+                            json.dumps(
+                                {
+                                    "artifact_type": artifact.get("type"),
+                                    "version": version,
+                                    "purl": purl,
+                                    "found_by": artifact.get("foundBy"),
+                                },
+                                ensure_ascii=False,
+                            ),
+                        )
+                    )
             except Exception:
                 dep_count[repo] = 0
 
@@ -101,6 +176,7 @@ def import_results(trigger: str = "manual-import", notes: str = "") -> int:
                 codeql_count[repo] = len(issues)
                 for issue in issues:
                     level = str(issue.get("level") or "warning").lower()
+                    file_path = str(issue.get("file") or "")
                     codeql_levels[repo][level] += 1
                     codeql_issue_rows.append(
                         (
@@ -108,11 +184,38 @@ def import_results(trigger: str = "manual-import", notes: str = "") -> int:
                             repo,
                             issue.get("rule_id") or "unknown",
                             level,
-                            issue.get("file") or "",
+                            file_path,
                             _extract_start_line(issue.get("region")),
                             issue.get("message") or "",
                         )
                     )
+
+                    if _is_workflow_path(file_path):
+                        workflow_rows.append(
+                            (
+                                run_id,
+                                repo,
+                                "codeql",
+                                issue.get("rule_id") or "unknown",
+                                level,
+                                "unknown",
+                                file_path,
+                                _extract_start_line(issue.get("region")),
+                                "",
+                                None,
+                                0.0,
+                                "N/A",
+                                issue.get("message") or "",
+                                "",
+                                json.dumps(
+                                    {
+                                        "kind": issue.get("kind"),
+                                        "properties": issue.get("properties") or {},
+                                    },
+                                    ensure_ascii=False,
+                                ),
+                            )
+                        )
             except Exception:
                 codeql_count[repo] = 0
 
@@ -170,6 +273,75 @@ def import_results(trigger: str = "manual-import", notes: str = "") -> int:
                     )
                 )
 
+                artifact = raw_match.get("artifact") or {}
+                workflow_file = _extract_workflow_path_from_locations(artifact.get("locations"))
+                artifact_type = str(artifact.get("type") or "").lower()
+                if workflow_file or artifact_type == "github-action":
+                    workflow_rows.append(
+                        (
+                            run_id,
+                            repo,
+                            "grype",
+                            vuln_id or "unknown",
+                            severity,
+                            "unknown",
+                            workflow_file,
+                            None,
+                            str(package_name or artifact.get("name") or ""),
+                            cve_id,
+                            cvss_score,
+                            vuln.get("fix_version") or "N/A",
+                            description,
+                            str(((raw_match.get("vulnerability") or {}).get("dataSource")) or ""),
+                            json.dumps(
+                                {
+                                    "namespace": (raw_match.get("vulnerability") or {}).get("namespace"),
+                                    "artifact_type": artifact.get("type"),
+                                },
+                                ensure_ascii=False,
+                            ),
+                        )
+                    )
+
+        for workflows_path in RESULTS_DIR.glob("*-workflows.json"):
+            repo = _extract_repo(workflows_path.name, "-workflows.json")
+            repos.add(repo)
+            try:
+                data = _load_json(workflows_path)
+            except Exception:
+                continue
+
+            findings = data.get("findings", []) or []
+            for finding in findings:
+                if not isinstance(finding, dict):
+                    continue
+                metadata = finding.get("raw") if isinstance(finding.get("raw"), dict) else finding
+                start_line = finding.get("start_line")
+                try:
+                    parsed_line = int(start_line) if start_line is not None else None
+                except (TypeError, ValueError):
+                    parsed_line = None
+
+                workflow_rows.append(
+                    (
+                        run_id,
+                        repo,
+                        "zizmor",
+                        str(finding.get("rule_id") or "unknown"),
+                        str(finding.get("severity") or "unknown").lower(),
+                        str(finding.get("confidence") or "unknown"),
+                        str(finding.get("workflow_file") or ""),
+                        parsed_line,
+                        "",
+                        None,
+                        0.0,
+                        "N/A",
+                        str(finding.get("message") or ""),
+                        str(finding.get("url") or ""),
+                        json.dumps(metadata, ensure_ascii=False),
+                    )
+                )
+
     with get_conn() as conn:
         if repos:
             conn.executemany(
@@ -219,6 +391,18 @@ def import_results(trigger: str = "manual-import", notes: str = "") -> int:
                 codeql_issue_rows,
             )
 
+        if workflow_rows:
+            conn.executemany(
+                """
+                INSERT INTO workflow_findings(
+                    run_id, repo, source, finding_id, severity, confidence, workflow_file,
+                    start_line, package_name, cve_id, cvss_score, fix_version,
+                    message, url, metadata_json
+                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                workflow_rows,
+            )
+
         conn.execute(
             "UPDATE scan_runs SET status=?, finished_at=? WHERE id=?",
             ("success", _now_iso(), run_id),
@@ -230,7 +414,7 @@ def import_results(trigger: str = "manual-import", notes: str = "") -> int:
 def has_results_files() -> bool:
     if not RESULTS_DIR.exists():
         return False
-    patterns = ("*-sbom.json", "*-codeql.json", "*-grype.json")
+    patterns = ("*-sbom.json", "*-codeql.json", "*-grype.json", "*-workflows.json")
     for pattern in patterns:
         if any(RESULTS_DIR.glob(pattern)):
             return True

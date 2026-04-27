@@ -70,6 +70,26 @@ def ensure_db() -> None:
                 FOREIGN KEY (run_id) REFERENCES scan_runs(id) ON DELETE CASCADE
             );
 
+            CREATE TABLE IF NOT EXISTS workflow_findings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_id INTEGER NOT NULL,
+                repo TEXT NOT NULL,
+                source TEXT NOT NULL,
+                finding_id TEXT,
+                severity TEXT,
+                confidence TEXT,
+                workflow_file TEXT,
+                start_line INTEGER,
+                package_name TEXT,
+                cve_id TEXT,
+                cvss_score REAL,
+                fix_version TEXT,
+                message TEXT,
+                url TEXT,
+                metadata_json TEXT,
+                FOREIGN KEY (run_id) REFERENCES scan_runs(id) ON DELETE CASCADE
+            );
+
             CREATE INDEX IF NOT EXISTS idx_repo_summary_run ON repo_summary(run_id, repo);
             CREATE INDEX IF NOT EXISTS idx_vulns_run_repo ON vulnerabilities(run_id, repo);
             CREATE INDEX IF NOT EXISTS idx_vulns_severity ON vulnerabilities(severity);
@@ -78,6 +98,8 @@ def ensure_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_codeql_levels_run ON codeql_levels(run_id, repo, level);
             CREATE INDEX IF NOT EXISTS idx_codeql_issues_run_repo ON codeql_issues(run_id, repo);
             CREATE INDEX IF NOT EXISTS idx_codeql_issues_rule ON codeql_issues(run_id, rule_id);
+            CREATE INDEX IF NOT EXISTS idx_workflow_findings_run_repo ON workflow_findings(run_id, repo, source);
+            CREATE INDEX IF NOT EXISTS idx_workflow_findings_severity ON workflow_findings(severity);
             """
         )
 
